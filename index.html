@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Neon Pulse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <!-- HUD superior com pontuação, pulso e progresso do desafio -->
+    <header id="hud">
+      <div class="hud-group">
+        <div class="score-row">
+          <div class="stat-box">
+            <span id="primary-stat-label" class="stat-label">Pontos</span>
+            <span id="score-value" class="stat-value">0</span>
+          </div>
+          <div class="stat-box">
+            <span id="secondary-stat-label" class="stat-label">Recorde</span>
+            <span id="best-value" class="stat-value best">0</span>
+          </div>
+        </div>
+
+        <div class="hud-extra-row">
+          <div class="pulse-meter-wrap" aria-live="polite">
+            <div class="pulse-header">
+              <span>Pulso Protetor</span>
+              <span id="pulse-status-text">Carregando</span>
+            </div>
+            <div class="pulse-bar-track">
+              <div id="pulse-bar-fill"></div>
+            </div>
+          </div>
+
+          <div id="challenge-hud-pill" class="challenge-pill" aria-live="polite">
+            <span id="challenge-level-label">Nível 1</span>
+            <strong id="challenge-progress-text">0/0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Alternar som" title="Som"></button>
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pausar jogo" title="Pausar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
+            <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <canvas id="game-canvas" aria-label="Área do jogo Neon Pulse"></canvas>
+
+    <!-- Botão de ação rápida para ativar o Pulso Protetor -->
+    <div id="action-controls">
+      <button id="pulse-btn" class="pulse-action-btn" type="button" disabled aria-label="Ativar Pulso Protetor">
+        <span class="pulse-btn-ring" aria-hidden="true"></span>
+        <span class="pulse-btn-content">
+          <strong class="pulse-btn-title">Pulso</strong>
+          <span id="pulse-btn-sub" class="pulse-btn-sub">45%</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Tela inicial e seleção de modo -->
+    <section id="start-overlay" class="overlay visible" aria-modal="true" aria-hidden="false" role="dialog">
+      <div class="card">
+        <span class="badge">Arcade Mobile &amp; Web</span>
+        <h1 class="game-title">Neon Pulse</h1>
+        <p id="mode-description" class="subtitle">Modo Recorde: pilote sua nave, sobreviva o máximo que puder e bata sua maior pontuação.</p>
+
+        <div class="mode-select-row" role="group" aria-label="Selecionar modo de jogo">
+          <button id="mode-record-btn" class="mode-btn selected" type="button">Modo Recorde</button>
+          <button id="mode-challenge-btn" class="mode-btn challenge-mode" type="button">Modo Desafios</button>
+        </div>
+
+        <div id="challenge-menu-box" class="level-banner">
+          <strong id="menu-level-title">Nível 1: Coleta Orbital</strong>
+          <span id="menu-level-goal">Objetivo: Colete 6 cristais verdes</span>
+        </div>
+
+        <div class="rules-list">
+          <div class="rule-item">
+            <span class="dot cyan"></span>
+            <span><strong>Mover:</strong> Arraste com o dedo ou mouse, ou use <strong>WASD / Setas</strong>.</span>
+          </div>
+          <div class="rule-item">
+            <span class="dot pink"></span>
+            <span><strong>Desviar:</strong> Evite meteoros e projéteis neon em queda.</span>
+          </div>
+          <div class="rule-item">
+            <span class="dot green"></span>
+            <span><strong>Pulso:</strong> Toque no botão <strong>Pulso</strong>, use <strong>2 dedos</strong> ou <strong>Espaço</strong> quando estiver pronto para destruir ameaças próximas!</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="start-btn" class="primary-btn" type="button">Jogar</button>
+        </div>
+        <p class="hint-footer">O jogo pausa automaticamente ao trocar de aba ou minimizar.</p>
+      </div>
+    </section>
+
+    <!-- Tela de pausa -->
+    <section id="pause-overlay" class="overlay" aria-modal="true" aria-hidden="true" role="dialog">
+      <div class="card">
+        <span class="badge">Jogo Pausado</span>
+        <h2 class="overlay-title">Pausa</h2>
+        <p class="subtitle">Seu progresso desta partida está seguro.</p>
+        <div class="btn-row">
+          <button id="resume-btn" class="primary-btn" type="button">Continuar</button>
+          <button id="restart-from-pause-btn" class="secondary-btn" type="button">Reiniciar Partida</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela de fim de partida ou conclusão de nível -->
+    <section id="gameover-overlay" class="overlay" aria-modal="true" aria-hidden="true" role="dialog">
+      <div class="card">
+        <span id="end-badge" class="badge">Nave Destruída</span>
+        <h2 id="end-title" class="overlay-title">Game Over</h2>
+        <p id="new-record-tag" class="new-record-tag">NOVO RECORDE ALCANÇADO!</p>
+        <p id="end-subtitle" class="subtitle"></p>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <span id="final-left-label" class="label">Pontuação</span>
+            <span id="final-score" class="val">0</span>
+          </div>
+          <div class="summary-box">
+            <span id="final-right-label" class="label">Melhor</span>
+            <span id="final-best" class="val highlight">0</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="retry-btn" class="primary-btn" type="button">Jogar Novamente</button>
+          <button id="menu-btn" class="secondary-btn" type="button">Tela Inicial</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
