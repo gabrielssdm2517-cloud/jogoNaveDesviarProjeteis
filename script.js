@@ -163,64 +163,765 @@
   }
 
   // =========================================================================
-  // 3. NÍVEIS SEQUENCIAIS DO MODO DESAFIOS
+  // 3. IDIOMAS, CATÁLOGO COMPLETO DE PAÍSES, DIFICULDADE E TRILHA INFINITA
   // =========================================================================
-  const CHALLENGE_LEVELS = [
-    {
-      level: 1,
-      name: 'Coleta Orbital',
-      kind: 'crystals',
-      target: 6,
-      goalLabel: 'Colete 6 cristais verdes',
-      speedMult: 1.0,
-      spawnMult: 1.0
+  const PT_BASE_LOCALE = {
+    code: 'pt',
+    nativeName: '🇧🇷 Português',
+    difficultyLabel: 'Dificuldade',
+    settingsBtn: 'Configurações',
+    settingsTitle: 'Configurações do Jogo',
+    settingsSubtitle: 'Personalize idioma, país e efeitos da partida.',
+    languageLabel: 'Idioma',
+    countryLabel: 'País de origem',
+    soundEffectsLabel: 'Efeitos sonoros',
+    screenShakeLabel: 'Tremor de tela (impactos)',
+    enabledLabel: 'Ativado',
+    disabledLabel: 'Desativado',
+    closeSettingsBtn: 'Concluir',
+    modeRecordBtn: 'Modo Recorde',
+    modeChallengeBtn: 'Modo Desafios',
+    playBtn: 'Jogar',
+    startChallengeBtn: (lvl) => `Iniciar Nível ${lvl}`,
+    pauseTitle: 'Jogo Pausado',
+    resumeBtn: 'Continuar',
+    restartBtn: 'Reiniciar',
+    menuBtn: 'Menu Principal',
+    recordDesc: 'Modo Recorde: pilote sua nave, sobreviva o máximo que puder e bata sua maior pontuação.',
+    challengeDesc: (lvl, tier, nextLvl) =>
+      `Trilha Infinita: você está no Nível ${lvl} (Patamar ${tier}). A dificuldade sobe a partir do Nível ${nextLvl}!`,
+    menuLevelTitle: (lvl, name, tier) => `Nível ${lvl}: ${name} • Patamar ${tier}`,
+    menuLevelGoal: (goal) => `Objetivo: ${goal}`,
+    pointsStat: 'Pontos',
+    recordStat: 'Recorde',
+    tierStat: 'Patamar',
+    levelPrefix: 'Nível',
+    pulseActive: 'ATIVO!',
+    pulseReady: 'PRONTO',
+    pulseActivate: 'ATIVAR',
+    soundOn: 'Ativar som',
+    soundOff: 'Silenciar som',
+    levelClearedBadge: (lvl) => `Nível ${lvl} Concluído`,
+    tierUnlockedTitle: (tier) => `Patamar ${tier} Liberado!`,
+    levelClearedTitle: 'Fase Superada!',
+    tierUnlockedSub: (nextLvl, nextTier) =>
+      `Você completou 5 níveis! No Nível ${nextLvl}, a velocidade e densidade aumentam para o Patamar ${nextTier}.`,
+    levelClearedSub: (goal, nextLvl) => `Você cumpriu: ${goal}. Avance para o Nível ${nextLvl}!`,
+    goalLabel: 'Meta',
+    nextLabel: 'Próximo',
+    nextLevelBtn: (nextLvl) => `Ir para Nível ${nextLvl}`,
+    shipDestroyedBadge: 'Nave Destruída',
+    gameOverTitle: 'Game Over',
+    gameOverRecordSub: (diffLabel, countryLabel) =>
+      `Nave atingida no Modo Recorde (${diffLabel}) • ${countryLabel}.`,
+    gameOverChallengeSub: (lvl, goal, tier) =>
+      `Conclua o Nível ${lvl} (${goal}) no Patamar ${tier} para avançar.`,
+    scoreLabel: 'Pontuação',
+    bestLabel: 'Melhor',
+    progressLabel: 'Progresso',
+    currentLevelLabel: 'Nível Atual',
+    retryBtn: 'Jogar Novamente',
+    retryChallengeBtn: (lvl) => `Tentar Nível ${lvl} Novamente`,
+    difficulties: {
+      easy: { label: 'Fácil', summary: 'Obstáculos mais lentos e intervalos maiores para aquecer.' },
+      normal: { label: 'Normal', summary: 'Ritmo equilibrado com pressão crescente.' },
+      hard: { label: 'Difícil', summary: 'Ameaças rápidas, enxames densos e bônus de pontos.' },
+      extreme: { label: 'Extremo', summary: 'Velocidade máxima, chuva constante e maior multiplicador.' }
     },
-    {
-      level: 2,
-      name: 'Sobrevivência Cronometrada',
-      kind: 'survive',
-      target: 20,
-      goalLabel: 'Sobreviva por 20 segundos',
-      speedMult: 1.15,
-      spawnMult: 1.12
-    },
-    {
-      level: 3,
-      name: 'Varredura EMP',
-      kind: 'pulseKills',
-      target: 8,
-      goalLabel: 'Destrua 8 ameaças usando o Pulso',
-      speedMult: 1.2,
-      spawnMult: 1.25
-    },
-    {
-      level: 4,
-      name: 'Tempestade de Pontos',
-      kind: 'score',
-      target: 450,
-      goalLabel: 'Alcance 450 pontos neste nível',
-      speedMult: 1.32,
-      spawnMult: 1.3
-    },
-    {
-      level: 5,
-      name: 'Enxame de Cristais',
-      kind: 'crystals',
-      target: 14,
-      goalLabel: 'Colete 14 cristais verdes em alta pressão',
-      speedMult: 1.42,
-      spawnMult: 1.42
-    },
-    {
-      level: 6,
-      name: 'Núcleo Inabalável',
-      kind: 'survive',
-      target: 32,
-      goalLabel: 'Sobreviva por 32 segundos no setor denso',
-      speedMult: 1.52,
-      spawnMult: 1.5
+    challenges: {
+      crystals: {
+        name: 'Coleta Orbital',
+        swarmName: 'Enxame de Cristais',
+        goal: (target) => `Colete ${target} cristais verdes`
+      },
+      survive: {
+        name: 'Sobrevivência Cronometrada',
+        goal: (target) => `Sobreviva por ${target} segundos`
+      },
+      pulseKills: {
+        name: 'Varredura EMP',
+        goal: (target) => `Destrua ${target} ameaças usando o Pulso`
+      },
+      score: {
+        name: 'Tempestade de Pontos',
+        goal: (target) => `Alcance ${target} pontos neste nível`
+      }
     }
+  };
+
+  function makeLocalizedLocale(overrides) {
+    return {
+      ...PT_BASE_LOCALE,
+      ...overrides,
+      difficulties: {
+        ...PT_BASE_LOCALE.difficulties,
+        ...(overrides.difficulties || {})
+      },
+      challenges: {
+        ...PT_BASE_LOCALE.challenges,
+        ...(overrides.challenges || {})
+      }
+    };
+  }
+
+  const LANGUAGES = {
+    pt: PT_BASE_LOCALE,
+    en: makeLocalizedLocale({
+      code: 'en',
+      nativeName: '🇺🇸 English',
+      difficultyLabel: 'Difficulty',
+      settingsBtn: 'Settings',
+      settingsTitle: 'Game Settings',
+      settingsSubtitle: 'Customize language, country, and match effects.',
+      languageLabel: 'Language',
+      countryLabel: 'Country of origin',
+      soundEffectsLabel: 'Sound effects',
+      screenShakeLabel: 'Screen shake (impacts)',
+      enabledLabel: 'Enabled',
+      disabledLabel: 'Disabled',
+      closeSettingsBtn: 'Done',
+      modeRecordBtn: 'Record Mode',
+      modeChallengeBtn: 'Challenge Mode',
+      playBtn: 'Play',
+      startChallengeBtn: (lvl) => `Start Level ${lvl}`,
+      pauseTitle: 'Game Paused',
+      resumeBtn: 'Resume',
+      restartBtn: 'Restart',
+      menuBtn: 'Main Menu',
+      recordDesc: 'Record Mode: pilot your ship, survive as long as possible, and beat your high score.',
+      challengeDesc: (lvl, tier, nextLvl) =>
+        `Endless Trail: you are at Level ${lvl} (Tier ${tier}). Difficulty increases starting at Level ${nextLvl}!`,
+      menuLevelTitle: (lvl, name, tier) => `Level ${lvl}: ${name} • Tier ${tier}`,
+      menuLevelGoal: (goal) => `Goal: ${goal}`,
+      pointsStat: 'Score',
+      recordStat: 'Best',
+      tierStat: 'Tier',
+      levelPrefix: 'Level',
+      pulseActive: 'ACTIVE!',
+      pulseReady: 'READY',
+      pulseActivate: 'ACTIVATE',
+      soundOn: 'Unmute sound',
+      soundOff: 'Mute sound',
+      levelClearedBadge: (lvl) => `Level ${lvl} Cleared`,
+      tierUnlockedTitle: (tier) => `Tier ${tier} Unlocked!`,
+      levelClearedTitle: 'Stage Cleared!',
+      tierUnlockedSub: (nextLvl, nextTier) =>
+        `You completed 5 levels! In Level ${nextLvl}, speed and density increase to Tier ${nextTier}.`,
+      levelClearedSub: (goal, nextLvl) => `You completed: ${goal}. Advance to Level ${nextLvl}!`,
+      goalLabel: 'Goal',
+      nextLabel: 'Next',
+      nextLevelBtn: (nextLvl) => `Go to Level ${nextLvl}`,
+      shipDestroyedBadge: 'Ship Destroyed',
+      gameOverTitle: 'Game Over',
+      gameOverRecordSub: (diffLabel, countryLabel) =>
+        `Ship hit in Record Mode (${diffLabel}) • ${countryLabel}.`,
+      gameOverChallengeSub: (lvl, goal, tier) =>
+        `Clear Level ${lvl} (${goal}) in Tier ${tier} to advance.`,
+      scoreLabel: 'Score',
+      bestLabel: 'Best',
+      progressLabel: 'Progress',
+      currentLevelLabel: 'Current Level',
+      retryBtn: 'Play Again',
+      retryChallengeBtn: (lvl) => `Retry Level ${lvl}`,
+      difficulties: {
+        easy: { label: 'Easy', summary: 'Slower hazards and wider intervals to warm up.' },
+        normal: { label: 'Normal', summary: 'Balanced pace with rising pressure.' },
+        hard: { label: 'Hard', summary: 'Fast hazards, dense swarms, and bonus points.' },
+        extreme: { label: 'Extreme', summary: 'Max speed, relentless rain, and highest score multiplier.' }
+      },
+      challenges: {
+        crystals: {
+          name: 'Orbital Collection',
+          swarmName: 'Crystal Swarm',
+          goal: (target) => `Collect ${target} green crystals`
+        },
+        survive: {
+          name: 'Timed Survival',
+          goal: (target) => `Survive for ${target} seconds`
+        },
+        pulseKills: {
+          name: 'EMP Sweep',
+          goal: (target) => `Destroy ${target} hazards with Pulse`
+        },
+        score: {
+          name: 'Score Storm',
+          goal: (target) => `Reach ${target} points in this level`
+        }
+      }
+    }),
+    es: makeLocalizedLocale({
+      code: 'es',
+      nativeName: '🇪🇸 Español',
+      difficultyLabel: 'Dificultad',
+      settingsBtn: 'Configuración',
+      settingsTitle: 'Configuración del Juego',
+      settingsSubtitle: 'Personaliza idioma, país y efectos de la partida.',
+      languageLabel: 'Idioma',
+      countryLabel: 'País de origen',
+      soundEffectsLabel: 'Efectos de sonido',
+      screenShakeLabel: 'Vibración de pantalla',
+      enabledLabel: 'Activado',
+      disabledLabel: 'Desactivado',
+      closeSettingsBtn: 'Listo',
+      modeRecordBtn: 'Modo Récord',
+      modeChallengeBtn: 'Modo Desafíos',
+      playBtn: 'Jugar',
+      startChallengeBtn: (lvl) => `Iniciar Nivel ${lvl}`,
+      pauseTitle: 'Juego Pausado',
+      resumeBtn: 'Continuar',
+      restartBtn: 'Reiniciar',
+      menuBtn: 'Menú Principal',
+      recordDesc: 'Modo Récord: pilota tu nave, sobrevive lo máximo posible y supera tu mejor puntuación.',
+      challengeDesc: (lvl, tier, nextLvl) =>
+        `Ruta Infinita: estás en el Nivel ${lvl} (Sector ${tier}). ¡La dificultad sube desde el Nivel ${nextLvl}!`,
+      menuLevelTitle: (lvl, name, tier) => `Nivel ${lvl}: ${name} • Sector ${tier}`,
+      menuLevelGoal: (goal) => `Objetivo: ${goal}`,
+      pointsStat: 'Puntos',
+      recordStat: 'Récord',
+      tierStat: 'Sector',
+      levelPrefix: 'Nivel',
+      pulseActive: '¡ACTIVO!',
+      pulseReady: 'LISTO',
+      pulseActivate: 'ACTIVAR',
+      soundOn: 'Activar sonido',
+      soundOff: 'Silenciar sonido',
+      levelClearedBadge: (lvl) => `Nivel ${lvl} Completado`,
+      tierUnlockedTitle: (tier) => `¡Sector ${tier} Desbloqueado!`,
+      levelClearedTitle: '¡Fase Superada!',
+      tierUnlockedSub: (nextLvl, nextTier) =>
+        `¡Completaste 5 niveles! En el Nivel ${nextLvl}, la velocidad y densidad suben al Sector ${nextTier}.`,
+      levelClearedSub: (goal, nextLvl) => `Cumpliste: ${goal}. ¡Avanza al Nivel ${nextLvl}!`,
+      goalLabel: 'Meta',
+      nextLabel: 'Siguiente',
+      nextLevelBtn: (nextLvl) => `Ir al Nivel ${nextLvl}`,
+      shipDestroyedBadge: 'Nave Destruida',
+      gameOverTitle: 'Game Over',
+      gameOverRecordSub: (diffLabel, countryLabel) =>
+        `Nave golpeada en Modo Récord (${diffLabel}) • ${countryLabel}.`,
+      gameOverChallengeSub: (lvl, goal, tier) =>
+        `Completa el Nivel ${lvl} (${goal}) en el Sector ${tier} para avanzar.`,
+      scoreLabel: 'Puntuación',
+      bestLabel: 'Mejor',
+      progressLabel: 'Progreso',
+      currentLevelLabel: 'Nivel Actual',
+      retryBtn: 'Jugar de Nuevo',
+      retryChallengeBtn: (lvl) => `Reintentar Nivel ${lvl}`,
+      difficulties: {
+        easy: { label: 'Fácil', summary: 'Obstáculos más lentos y mayores intervalos para calentar.' },
+        normal: { label: 'Normal', summary: 'Ritmo equilibrado con presión creciente.' },
+        hard: { label: 'Difícil', summary: 'Amenazas rápidas, enjambres densos y puntos extra.' },
+        extreme: { label: 'Extremo', summary: 'Velocidad máxima, lluvia constante y mayor multiplicador.' }
+      },
+      challenges: {
+        crystals: {
+          name: 'Recolección Orbital',
+          swarmName: 'Enjambre de Cristales',
+          goal: (target) => `Recoge ${target} cristales verdes`
+        },
+        survive: {
+          name: 'Supervivencia Cronometrada',
+          goal: (target) => `Sobrevive durante ${target} segundos`
+        },
+        pulseKills: {
+          name: 'Barrido EMP',
+          goal: (target) => `Destruye ${target} amenazas con el Pulso`
+        },
+        score: {
+          name: 'Tormenta de Puntos',
+          goal: (target) => `Alcanza ${target} puntos en este nivel`
+        }
+      }
+    }),
+    fr: makeLocalizedLocale({
+      code: 'fr',
+      nativeName: '🇫🇷 Français',
+      difficultyLabel: 'Difficulté',
+      settingsBtn: 'Paramètres',
+      settingsTitle: 'Paramètres du Jeu',
+      settingsSubtitle: 'Personnalisez la langue, le pays et les effets.',
+      languageLabel: 'Langue',
+      countryLabel: 'Pays d’origine',
+      soundEffectsLabel: 'Effets sonores',
+      screenShakeLabel: 'Tremblement d’écran',
+      enabledLabel: 'Activé',
+      disabledLabel: 'Désactivé',
+      closeSettingsBtn: 'Terminé',
+      modeRecordBtn: 'Mode Record',
+      modeChallengeBtn: 'Mode Défis',
+      playBtn: 'Jouer',
+      startChallengeBtn: (lvl) => `Lancer Niveau ${lvl}`,
+      pauseTitle: 'Jeu en Pause',
+      resumeBtn: 'Reprendre',
+      restartBtn: 'Recommencer',
+      menuBtn: 'Menu Principal'
+    }),
+    de: makeLocalizedLocale({
+      code: 'de',
+      nativeName: '🇩🇪 Deutsch',
+      difficultyLabel: 'Schwierigkeit',
+      settingsBtn: 'Einstellungen',
+      settingsTitle: 'Spieleinstellungen',
+      settingsSubtitle: 'Sprache, Land und Effekte anpassen.',
+      languageLabel: 'Sprache',
+      countryLabel: 'Herkunftsland',
+      soundEffectsLabel: 'Soundeffekte',
+      screenShakeLabel: 'Bildschirmwackeln',
+      enabledLabel: 'Aktiviert',
+      disabledLabel: 'Deaktiviert',
+      closeSettingsBtn: 'Fertig',
+      modeRecordBtn: 'Rekordmodus',
+      modeChallengeBtn: 'Herausforderungen',
+      playBtn: 'Spielen',
+      startChallengeBtn: (lvl) => `Level ${lvl} starten`,
+      pauseTitle: 'Spiel Pausiert',
+      resumeBtn: 'Fortsetzen',
+      restartBtn: 'Neustart',
+      menuBtn: 'Hauptmenü'
+    }),
+    it: makeLocalizedLocale({
+      code: 'it',
+      nativeName: '🇮🇹 Italiano',
+      difficultyLabel: 'Difficoltà',
+      settingsBtn: 'Impostazioni',
+      settingsTitle: 'Impostazioni di Gioco',
+      settingsSubtitle: 'Personalizza lingua, paese ed effetti.',
+      languageLabel: 'Lingua',
+      countryLabel: 'Paese di origine',
+      soundEffectsLabel: 'Effetti sonori',
+      screenShakeLabel: 'Vibrazione schermo',
+      enabledLabel: 'Attivo',
+      disabledLabel: 'Disattivo',
+      closeSettingsBtn: 'Fatto',
+      modeRecordBtn: 'Modalità Record',
+      modeChallengeBtn: 'Modalità Sfide',
+      playBtn: 'Gioca',
+      startChallengeBtn: (lvl) => `Inizia Livello ${lvl}`,
+      pauseTitle: 'Gioco in Pausa',
+      resumeBtn: 'Riprendi',
+      restartBtn: 'Ricomincia',
+      menuBtn: 'Menu Principale'
+    }),
+    ja: makeLocalizedLocale({
+      code: 'ja',
+      nativeName: '🇯🇵 日本語',
+      difficultyLabel: '難易度',
+      settingsBtn: '設定',
+      settingsTitle: 'ゲーム設定',
+      settingsSubtitle: '言語・出身国・エフェクトを設定します。',
+      languageLabel: '言語',
+      countryLabel: '出身国',
+      soundEffectsLabel: '効果音',
+      screenShakeLabel: '画面の揺れ',
+      enabledLabel: 'オン',
+      disabledLabel: 'オフ',
+      closeSettingsBtn: '完了',
+      modeRecordBtn: 'レコードモード',
+      modeChallengeBtn: 'チャレンジ',
+      playBtn: 'プレイ',
+      startChallengeBtn: (lvl) => `レベル ${lvl} 開始`,
+      pauseTitle: '一時停止',
+      resumeBtn: '再開',
+      restartBtn: 'やり直す',
+      menuBtn: 'メインメニュー'
+    }),
+    ko: makeLocalizedLocale({
+      code: 'ko',
+      nativeName: '🇰🇷 한국어',
+      difficultyLabel: '난이도',
+      settingsBtn: '설정',
+      settingsTitle: '게임 설정',
+      settingsSubtitle: '언어, 국가 및 게임 효과를 설정하세요.',
+      languageLabel: '언어',
+      countryLabel: '국가 선택',
+      soundEffectsLabel: '효과음',
+      screenShakeLabel: '화면 흔들림',
+      enabledLabel: '켜짐',
+      disabledLabel: '꺼짐',
+      closeSettingsBtn: '완료',
+      modeRecordBtn: '기록 모드',
+      modeChallengeBtn: '도전 모드',
+      playBtn: '플레이',
+      startChallengeBtn: (lvl) => `레벨 ${lvl} 시작`,
+      pauseTitle: '일시 정지',
+      resumeBtn: '계속하기',
+      restartBtn: '다시 시작',
+      menuBtn: '메인 메뉴'
+    }),
+    ru: makeLocalizedLocale({
+      code: 'ru',
+      nativeName: '🇷🇺 Русский',
+      difficultyLabel: 'Сложность',
+      settingsBtn: 'Настройки',
+      settingsTitle: 'Настройки игры',
+      settingsSubtitle: 'Выберите язык, страну и эффекты.',
+      languageLabel: 'Язык',
+      countryLabel: 'Страна',
+      soundEffectsLabel: 'Звуковые эффекты',
+      screenShakeLabel: 'Тряска экрана',
+      enabledLabel: 'Вкл.',
+      disabledLabel: 'Выкл.',
+      closeSettingsBtn: 'Готово',
+      modeRecordBtn: 'Режим рекорда',
+      modeChallengeBtn: 'Испытания',
+      playBtn: 'Играть',
+      startChallengeBtn: (lvl) => `Начать уровень ${lvl}`,
+      pauseTitle: 'Пауза',
+      resumeBtn: 'Продолжить',
+      restartBtn: 'Заново',
+      menuBtn: 'Главное меню'
+    }),
+    zh: makeLocalizedLocale({
+      code: 'zh',
+      nativeName: '🇨🇳 中文',
+      difficultyLabel: '难度选择',
+      settingsBtn: '游戏设置',
+      settingsTitle: '游戏设置',
+      settingsSubtitle: '自定义语言、国家与画面音效。',
+      languageLabel: '语言',
+      countryLabel: '所在国家/地区',
+      soundEffectsLabel: '音效',
+      screenShakeLabel: '撞击震动效果',
+      enabledLabel: '开启',
+      disabledLabel: '关闭',
+      closeSettingsBtn: '完成',
+      modeRecordBtn: '纪录模式',
+      modeChallengeBtn: '无尽挑战',
+      playBtn: '开始游戏',
+      startChallengeBtn: (lvl) => `开始第 ${lvl} 关`,
+      pauseTitle: '游戏暂停',
+      resumeBtn: '继续游戏',
+      restartBtn: '重新开始',
+      menuBtn: '返回主菜单'
+    }),
+    ar: makeLocalizedLocale({ code: 'ar', nativeName: '🇸🇦 العربية' }),
+    hi: makeLocalizedLocale({ code: 'hi', nativeName: '🇮🇳 हिन्दी' }),
+    tr: makeLocalizedLocale({ code: 'tr', nativeName: '🇹🇷 Türkçe' }),
+    pl: makeLocalizedLocale({ code: 'pl', nativeName: '🇵🇱 Polski' }),
+    nl: makeLocalizedLocale({ code: 'nl', nativeName: '🇳🇱 Nederlands' }),
+    sv: makeLocalizedLocale({ code: 'sv', nativeName: '🇸🇪 Svenska' }),
+    no: makeLocalizedLocale({ code: 'no', nativeName: '🇳🇴 Norsk' }),
+    da: makeLocalizedLocale({ code: 'da', nativeName: '🇩🇰 Dansk' }),
+    fi: makeLocalizedLocale({ code: 'fi', nativeName: '🇫🇮 Suomi' }),
+    el: makeLocalizedLocale({ code: 'el', nativeName: '🇬🇷 Ελληνικά' }),
+    cs: makeLocalizedLocale({ code: 'cs', nativeName: '🇨🇿 Čeština' }),
+    ro: makeLocalizedLocale({ code: 'ro', nativeName: '🇷🇴 Română' }),
+    hu: makeLocalizedLocale({ code: 'hu', nativeName: '🇭🇺 Magyar' }),
+    uk: makeLocalizedLocale({ code: 'uk', nativeName: '🇺🇦 Українська' })
+  };
+
+  const LANGUAGE_CODES = Object.keys(LANGUAGES);
+
+  // Lista completa de países e territórios (ISO 3166-1 + bandeira + nomes em PT/EN/ES)
+  const COUNTRY_CATALOG = [
+    { code: 'AF', flag: '🇦🇫', pt: 'Afeganistão', en: 'Afghanistan', es: 'Afganistán' },
+    { code: 'ZA', flag: '🇿🇦', pt: 'África do Sul', en: 'South Africa', es: 'Sudáfrica' },
+    { code: 'AL', flag: '🇦🇱', pt: 'Albânia', en: 'Albania', es: 'Albania' },
+    { code: 'DE', flag: '🇩🇪', pt: 'Alemanha', en: 'Germany', es: 'Alemania' },
+    { code: 'AD', flag: '🇦🇩', pt: 'Andorra', en: 'Andorra', es: 'Andorra' },
+    { code: 'AO', flag: '🇦🇴', pt: 'Angola', en: 'Angola', es: 'Angola' },
+    { code: 'AG', flag: '🇦🇬', pt: 'Antígua e Barbuda', en: 'Antigua and Barbuda', es: 'Antigua y Barbuda' },
+    { code: 'SA', flag: '🇸🇦', pt: 'Arábia Saudita', en: 'Saudi Arabia', es: 'Arabia Saudita' },
+    { code: 'DZ', flag: '🇩🇿', pt: 'Argélia', en: 'Algeria', es: 'Argelia' },
+    { code: 'AR', flag: '🇦🇷', pt: 'Argentina', en: 'Argentina', es: 'Argentina' },
+    { code: 'AM', flag: '🇦🇲', pt: 'Armênia', en: 'Armenia', es: 'Armenia' },
+    { code: 'AU', flag: '🇦🇺', pt: 'Austrália', en: 'Australia', es: 'Australia' },
+    { code: 'AT', flag: '🇦🇹', pt: 'Áustria', en: 'Austria', es: 'Austria' },
+    { code: 'AZ', flag: '🇦🇿', pt: 'Azerbaijão', en: 'Azerbaijan', es: 'Azerbaiyán' },
+    { code: 'BS', flag: '🇧🇸', pt: 'Bahamas', en: 'Bahamas', es: 'Bahamas' },
+    { code: 'BH', flag: '🇧🇭', pt: 'Bahrein', en: 'Bahrain', es: 'Baréin' },
+    { code: 'BD', flag: '🇧🇩', pt: 'Bangladesh', en: 'Bangladesh', es: 'Bangladés' },
+    { code: 'BB', flag: '🇧🇧', pt: 'Barbados', en: 'Barbados', es: 'Barbados' },
+    { code: 'BY', flag: '🇧🇾', pt: 'Belarus', en: 'Belarus', es: 'Bielorrusia' },
+    { code: 'BE', flag: '🇧🇪', pt: 'Bélgica', en: 'Belgium', es: 'Bélgica' },
+    { code: 'BZ', flag: '🇧🇿', pt: 'Belize', en: 'Belize', es: 'Belice' },
+    { code: 'BJ', flag: '🇧🇯', pt: 'Benin', en: 'Benin', es: 'Benín' },
+    { code: 'BO', flag: '🇧🇴', pt: 'Bolívia', en: 'Bolivia', es: 'Bolivia' },
+    { code: 'BA', flag: '🇧🇦', pt: 'Bósnia e Herzegovina', en: 'Bosnia and Herzegovina', es: 'Bosnia y Herzegovina' },
+    { code: 'BW', flag: '🇧🇼', pt: 'Botsuana', en: 'Botswana', es: 'Botsuana' },
+    { code: 'BR', flag: '🇧🇷', pt: 'Brasil', en: 'Brazil', es: 'Brasil' },
+    { code: 'BN', flag: '🇧🇳', pt: 'Brunei', en: 'Brunei', es: 'Brunéi' },
+    { code: 'BG', flag: '🇧🇬', pt: 'Bulgária', en: 'Bulgaria', es: 'Bulgaria' },
+    { code: 'BF', flag: '🇧🇫', pt: 'Burkina Faso', en: 'Burkina Faso', es: 'Burkina Faso' },
+    { code: 'BI', flag: '🇧🇮', pt: 'Burundi', en: 'Burundi', es: 'Burundi' },
+    { code: 'BT', flag: '🇧🇹', pt: 'Butão', en: 'Bhutan', es: 'Bután' },
+    { code: 'CV', flag: '🇨🇻', pt: 'Cabo Verde', en: 'Cabo Verde', es: 'Cabo Verde' },
+    { code: 'CM', flag: '🇨🇲', pt: 'Camarões', en: 'Cameroon', es: 'Camerún' },
+    { code: 'KH', flag: '🇰🇭', pt: 'Camboja', en: 'Cambodia', es: 'Camboya' },
+    { code: 'CA', flag: '🇨🇦', pt: 'Canadá', en: 'Canada', es: 'Canadá' },
+    { code: 'QA', flag: '🇶🇦', pt: 'Catar', en: 'Qatar', es: 'Catar' },
+    { code: 'KZ', flag: '🇰🇿', pt: 'Cazaquistão', en: 'Kazakhstan', es: 'Kazajistán' },
+    { code: 'TD', flag: '🇹🇩', pt: 'Chade', en: 'Chad', es: 'Chad' },
+    { code: 'CL', flag: '🇨🇱', pt: 'Chile', en: 'Chile', es: 'Chile' },
+    { code: 'CN', flag: '🇨🇳', pt: 'China', en: 'China', es: 'China' },
+    { code: 'CY', flag: '🇨🇾', pt: 'Chipre', en: 'Cyprus', es: 'Chipre' },
+    { code: 'CO', flag: '🇨🇴', pt: 'Colômbia', en: 'Colombia', es: 'Colombia' },
+    { code: 'KM', flag: '🇰🇲', pt: 'Comores', en: 'Comoros', es: 'Comoras' },
+    { code: 'CG', flag: '🇨🇬', pt: 'Congo', en: 'Republic of the Congo', es: 'Congo' },
+    { code: 'CD', flag: '🇨🇩', pt: 'Congo (RDC)', en: 'DR Congo', es: 'RD del Congo' },
+    { code: 'KP', flag: '🇰🇵', pt: 'Coreia do Norte', en: 'North Korea', es: 'Corea del Norte' },
+    { code: 'KR', flag: '🇰🇷', pt: 'Coreia do Sul', en: 'South Korea', es: 'Corea del Sur' },
+    { code: 'CI', flag: '🇨🇮', pt: 'Costa do Marfim', en: 'Côte d’Ivoire', es: 'Costa de Marfil' },
+    { code: 'CR', flag: '🇨🇷', pt: 'Costa Rica', en: 'Costa Rica', es: 'Costa Rica' },
+    { code: 'HR', flag: '🇭🇷', pt: 'Croácia', en: 'Croatia', es: 'Croacia' },
+    { code: 'CU', flag: '🇨🇺', pt: 'Cuba', en: 'Cuba', es: 'Cuba' },
+    { code: 'DK', flag: '🇩🇰', pt: 'Dinamarca', en: 'Denmark', es: 'Dinamarca' },
+    { code: 'DJ', flag: '🇩🇯', pt: 'Djibuti', en: 'Djibouti', es: 'Yibuti' },
+    { code: 'DM', flag: '🇩🇲', pt: 'Dominica', en: 'Dominica', es: 'Dominica' },
+    { code: 'EG', flag: '🇪🇬', pt: 'Egito', en: 'Egypt', es: 'Egipto' },
+    { code: 'SV', flag: '🇸🇻', pt: 'El Salvador', en: 'El Salvador', es: 'El Salvador' },
+    { code: 'AE', flag: '🇦🇪', pt: 'Emirados Árabes Unidos', en: 'United Arab Emirates', es: 'Emiratos Árabes Unidos' },
+    { code: 'EC', flag: '🇪🇨', pt: 'Equador', en: 'Ecuador', es: 'Ecuador' },
+    { code: 'ER', flag: '🇪🇷', pt: 'Eritreia', en: 'Eritrea', es: 'Eritrea' },
+    { code: 'SK', flag: '🇸🇰', pt: 'Eslováquia', en: 'Slovakia', es: 'Eslovaquia' },
+    { code: 'SI', flag: '🇸🇮', pt: 'Eslovênia', en: 'Slovenia', es: 'Eslovenia' },
+    { code: 'ES', flag: '🇪🇸', pt: 'Espanha', en: 'Spain', es: 'España' },
+    { code: 'US', flag: '🇺🇸', pt: 'Estados Unidos', en: 'United States', es: 'Estados Unidos' },
+    { code: 'EE', flag: '🇪🇪', pt: 'Estônia', en: 'Estonia', es: 'Estonia' },
+    { code: 'SZ', flag: '🇸🇿', pt: 'Essuatíni', en: 'Eswatini', es: 'Esuatini' },
+    { code: 'ET', flag: '🇪🇹', pt: 'Etiópia', en: 'Ethiopia', es: 'Etiopía' },
+    { code: 'FJ', flag: '🇫🇯', pt: 'Fiji', en: 'Fiji', es: 'Fiyi' },
+    { code: 'PH', flag: '🇵🇭', pt: 'Filipinas', en: 'Philippines', es: 'Filipinas' },
+    { code: 'FI', flag: '🇫🇮', pt: 'Finlândia', en: 'Finland', es: 'Finlandia' },
+    { code: 'FR', flag: '🇫🇷', pt: 'França', en: 'France', es: 'Francia' },
+    { code: 'GA', flag: '🇬🇦', pt: 'Gabão', en: 'Gabon', es: 'Gabón' },
+    { code: 'GM', flag: '🇬🇲', pt: 'Gâmbia', en: 'Gambia', es: 'Gambia' },
+    { code: 'GH', flag: '🇬🇭', pt: 'Gana', en: 'Ghana', es: 'Ghana' },
+    { code: 'GE', flag: '🇬🇪', pt: 'Geórgia', en: 'Georgia', es: 'Georgia' },
+    { code: 'GD', flag: '🇬🇩', pt: 'Granada', en: 'Grenada', es: 'Granada' },
+    { code: 'GR', flag: '🇬🇷', pt: 'Grécia', en: 'Greece', es: 'Grecia' },
+    { code: 'GT', flag: '🇬🇹', pt: 'Guatemala', en: 'Guatemala', es: 'Guatemala' },
+    { code: 'GY', flag: '🇬🇾', pt: 'Guiana', en: 'Guyana', es: 'Guyana' },
+    { code: 'GN', flag: '🇬🇳', pt: 'Guiné', en: 'Guinea', es: 'Guinea' },
+    { code: 'GQ', flag: '🇬🇶', pt: 'Guiné Equatorial', en: 'Equatorial Guinea', es: 'Guinea Ecuatorial' },
+    { code: 'GW', flag: '🇬🇼', pt: 'Guiné-Bissau', en: 'Guinea-Bissau', es: 'Guinea-Bisáu' },
+    { code: 'HT', flag: '🇭🇹', pt: 'Haiti', en: 'Haiti', es: 'Haití' },
+    { code: 'HN', flag: '🇭🇳', pt: 'Honduras', en: 'Honduras', es: 'Honduras' },
+    { code: 'HU', flag: '🇭🇺', pt: 'Hungria', en: 'Hungary', es: 'Hungría' },
+    { code: 'YE', flag: '🇾🇪', pt: 'Iêmen', en: 'Yemen', es: 'Yemen' },
+    { code: 'MH', flag: '🇲🇭', pt: 'Ilhas Marshall', en: 'Marshall Islands', es: 'Islas Marshall' },
+    { code: 'SB', flag: '🇸🇧', pt: 'Ilhas Salomão', en: 'Solomon Islands', es: 'Islas Salomón' },
+    { code: 'IN', flag: '🇮🇳', pt: 'Índia', en: 'India', es: 'India' },
+    { code: 'ID', flag: '🇮🇩', pt: 'Indonésia', en: 'Indonesia', es: 'Indonesia' },
+    { code: 'IR', flag: '🇮🇷', pt: 'Irã', en: 'Iran', es: 'Irán' },
+    { code: 'IQ', flag: '🇮🇶', pt: 'Iraque', en: 'Iraq', es: 'Irak' },
+    { code: 'IE', flag: '🇮🇪', pt: 'Irlanda', en: 'Ireland', es: 'Irlanda' },
+    { code: 'IS', flag: '🇮🇸', pt: 'Islândia', en: 'Iceland', es: 'Islandia' },
+    { code: 'IL', flag: '🇮🇱', pt: 'Israel', en: 'Israel', es: 'Israel' },
+    { code: 'IT', flag: '🇮🇹', pt: 'Itália', en: 'Italy', es: 'Italia' },
+    { code: 'JM', flag: '🇯🇲', pt: 'Jamaica', en: 'Jamaica', es: 'Jamaica' },
+    { code: 'JP', flag: '🇯🇵', pt: 'Japão', en: 'Japan', es: 'Japón' },
+    { code: 'JO', flag: '🇯🇴', pt: 'Jordânia', en: 'Jordan', es: 'Jordania' },
+    { code: 'KW', flag: '🇰🇼', pt: 'Kuwait', en: 'Kuwait', es: 'Kuwait' },
+    { code: 'LA', flag: '🇱🇦', pt: 'Laos', en: 'Laos', es: 'Laos' },
+    { code: 'LS', flag: '🇱🇸', pt: 'Lesoto', en: 'Lesotho', es: 'Lesoto' },
+    { code: 'LV', flag: '🇱🇻', pt: 'Letônia', en: 'Latvia', es: 'Letonia' },
+    { code: 'LB', flag: '🇱🇧', pt: 'Líbano', en: 'Lebanon', es: 'Líbano' },
+    { code: 'LR', flag: '🇱🇷', pt: 'Libéria', en: 'Liberia', es: 'Liberia' },
+    { code: 'LY', flag: '🇱🇾', pt: 'Líbia', en: 'Libya', es: 'Libia' },
+    { code: 'LI', flag: '🇱🇮', pt: 'Liechtenstein', en: 'Liechtenstein', es: 'Liechtenstein' },
+    { code: 'LT', flag: '🇱🇹', pt: 'Lituânia', en: 'Lithuania', es: 'Lituania' },
+    { code: 'LU', flag: '🇱🇺', pt: 'Luxemburgo', en: 'Luxembourg', es: 'Luxemburgo' },
+    { code: 'MK', flag: '🇲🇰', pt: 'Macedônia do Norte', en: 'North Macedonia', es: 'Macedonia del Norte' },
+    { code: 'MG', flag: '🇲🇬', pt: 'Madagascar', en: 'Madagascar', es: 'Madagascar' },
+    { code: 'MY', flag: '🇲🇾', pt: 'Malásia', en: 'Malaysia', es: 'Malasia' },
+    { code: 'MW', flag: '🇲🇼', pt: 'Malawi', en: 'Malawi', es: 'Malaui' },
+    { code: 'MV', flag: '🇲🇻', pt: 'Maldivas', en: 'Maldives', es: 'Maldivas' },
+    { code: 'ML', flag: '🇲🇱', pt: 'Mali', en: 'Mali', es: 'Malí' },
+    { code: 'MT', flag: '🇲🇹', pt: 'Malta', en: 'Malta', es: 'Malta' },
+    { code: 'MA', flag: '🇲🇦', pt: 'Marrocos', en: 'Morocco', es: 'Marruecos' },
+    { code: 'MU', flag: '🇲🇺', pt: 'Maurício', en: 'Mauritius', es: 'Mauricio' },
+    { code: 'MR', flag: '🇲🇷', pt: 'Mauritânia', en: 'Mauritania', es: 'Mauritania' },
+    { code: 'MX', flag: '🇲🇽', pt: 'México', en: 'Mexico', es: 'México' },
+    { code: 'MM', flag: '🇲🇲', pt: 'Myanmar', en: 'Myanmar', es: 'Myanmar' },
+    { code: 'FM', flag: '🇫🇲', pt: 'Micronésia', en: 'Micronesia', es: 'Micronesia' },
+    { code: 'MZ', flag: '🇲🇿', pt: 'Moçambique', en: 'Mozambique', es: 'Mozambique' },
+    { code: 'MD', flag: '🇲🇩', pt: 'Moldávia', en: 'Moldova', es: 'Moldavia' },
+    { code: 'MC', flag: '🇲🇨', pt: 'Mônaco', en: 'Monaco', es: 'Mónaco' },
+    { code: 'MN', flag: '🇲🇳', pt: 'Mongólia', en: 'Mongolia', es: 'Mongolia' },
+    { code: 'ME', flag: '🇲🇪', pt: 'Montenegro', en: 'Montenegro', es: 'Montenegro' },
+    { code: 'NA', flag: '🇳🇦', pt: 'Namíbia', en: 'Namibia', es: 'Namibia' },
+    { code: 'NR', flag: '🇳🇷', pt: 'Nauru', en: 'Nauru', es: 'Nauru' },
+    { code: 'NP', flag: '🇳🇵', pt: 'Nepal', en: 'Nepal', es: 'Nepal' },
+    { code: 'NI', flag: '🇳🇮', pt: 'Nicarágua', en: 'Nicaragua', es: 'Nicaragua' },
+    { code: 'NE', flag: '🇳🇪', pt: 'Níger', en: 'Niger', es: 'Níger' },
+    { code: 'NG', flag: '🇳🇬', pt: 'Nigéria', en: 'Nigeria', es: 'Nigeria' },
+    { code: 'NO', flag: '🇳🇴', pt: 'Noruega', en: 'Norway', es: 'Noruega' },
+    { code: 'NZ', flag: '🇳🇿', pt: 'Nova Zelândia', en: 'New Zealand', es: 'Nueva Zelanda' },
+    { code: 'OM', flag: '🇴🇲', pt: 'Omã', en: 'Oman', es: 'Omán' },
+    { code: 'NL', flag: '🇳🇱', pt: 'Países Baixos', en: 'Netherlands', es: 'Países Bajos' },
+    { code: 'PW', flag: '🇵🇼', pt: 'Palau', en: 'Palau', es: 'Palaos' },
+    { code: 'PA', flag: '🇵🇦', pt: 'Panamá', en: 'Panama', es: 'Panamá' },
+    { code: 'PG', flag: '🇵🇬', pt: 'Papua-Nova Guiné', en: 'Papua New Guinea', es: 'Papúa Nueva Guinea' },
+    { code: 'PK', flag: '🇵🇰', pt: 'Paquistão', en: 'Pakistan', es: 'Pakistán' },
+    { code: 'PY', flag: '🇵🇾', pt: 'Paraguai', en: 'Paraguay', es: 'Paraguay' },
+    { code: 'PE', flag: '🇵🇪', pt: 'Peru', en: 'Peru', es: 'Perú' },
+    { code: 'PL', flag: '🇵🇱', pt: 'Polônia', en: 'Poland', es: 'Polonia' },
+    { code: 'PT', flag: '🇵🇹', pt: 'Portugal', en: 'Portugal', es: 'Portugal' },
+    { code: 'KE', flag: '🇰🇪', pt: 'Quênia', en: 'Kenya', es: 'Kenia' },
+    { code: 'KG', flag: '🇰🇬', pt: 'Quirguistão', en: 'Kyrgyzstan', es: 'Kirguistán' },
+    { code: 'KI', flag: '🇰🇮', pt: 'Quiribati', en: 'Kiribati', es: 'Kiribati' },
+    { code: 'GB', flag: '🇬🇧', pt: 'Reino Unido', en: 'United Kingdom', es: 'Reino Unido' },
+    { code: 'CF', flag: '🇨🇫', pt: 'República Centro-Africana', en: 'Central African Republic', es: 'República Centroafricana' },
+    { code: 'DO', flag: '🇩🇴', pt: 'República Dominicana', en: 'Dominican Republic', es: 'República Dominicana' },
+    { code: 'CZ', flag: '🇨🇿', pt: 'República Tcheca', en: 'Czechia', es: 'Chequia' },
+    { code: 'RO', flag: '🇷🇴', pt: 'Romênia', en: 'Romania', es: 'Rumania' },
+    { code: 'RW', flag: '🇷🇼', pt: 'Ruanda', en: 'Rwanda', es: 'Ruanda' },
+    { code: 'RU', flag: '🇷🇺', pt: 'Rússia', en: 'Russia', es: 'Rusia' },
+    { code: 'WS', flag: '🇼🇸', pt: 'Samoa', en: 'Samoa', es: 'Samoa' },
+    { code: 'SM', flag: '🇸🇲', pt: 'San Marino', en: 'San Marino', es: 'San Marino' },
+    { code: 'LC', flag: '🇱🇨', pt: 'Santa Lúcia', en: 'Saint Lucia', es: 'Santa Lucía' },
+    { code: 'KN', flag: '🇰🇳', pt: 'São Cristóvão e Névis', en: 'Saint Kitts and Nevis', es: 'San Cristóbal y Nieves' },
+    { code: 'ST', flag: '🇸🇹', pt: 'São Tomé e Príncipe', en: 'São Tomé and Príncipe', es: 'Santo Tomé y Príncipe' },
+    { code: 'VC', flag: '🇻🇨', pt: 'São Vicente e Granadinas', en: 'Saint Vincent and the Grenadines', es: 'San Vicente y las Granadinas' },
+    { code: 'SC', flag: '🇸🇨', pt: 'Seicheles', en: 'Seychelles', es: 'Seychelles' },
+    { code: 'SN', flag: '🇸🇳', pt: 'Senegal', en: 'Senegal', es: 'Senegal' },
+    { code: 'SL', flag: '🇸🇱', pt: 'Serra Leoa', en: 'Sierra Leone', es: 'Sierra Leona' },
+    { code: 'RS', flag: '🇷🇸', pt: 'Sérvia', en: 'Serbia', es: 'Serbia' },
+    { code: 'SG', flag: '🇸🇬', pt: 'Singapura', en: 'Singapore', es: 'Singapur' },
+    { code: 'SY', flag: '🇸🇾', pt: 'Síria', en: 'Syria', es: 'Siria' },
+    { code: 'SO', flag: '🇸🇴', pt: 'Somália', en: 'Somalia', es: 'Somalia' },
+    { code: 'LK', flag: '🇱🇰', pt: 'Sri Lanka', en: 'Sri Lanka', es: 'Sri Lanka' },
+    { code: 'SD', flag: '🇸🇩', pt: 'Sudão', en: 'Sudan', es: 'Sudán' },
+    { code: 'SS', flag: '🇸🇸', pt: 'Sudão do Sul', en: 'South Sudan', es: 'Sudán del Sur' },
+    { code: 'SE', flag: '🇸🇪', pt: 'Suécia', en: 'Sweden', es: 'Suecia' },
+    { code: 'CH', flag: '🇨🇭', pt: 'Suíça', en: 'Switzerland', es: 'Suiza' },
+    { code: 'SR', flag: '🇸🇷', pt: 'Suriname', en: 'Suriname', es: 'Surinam' },
+    { code: 'TJ', flag: '🇹🇯', pt: 'Tajiquistão', en: 'Tajikistan', es: 'Tayikistán' },
+    { code: 'TH', flag: '🇹🇭', pt: 'Tailândia', en: 'Thailand', es: 'Tailandia' },
+    { code: 'TZ', flag: '🇹🇿', pt: 'Tanzânia', en: 'Tanzania', es: 'Tanzania' },
+    { code: 'TL', flag: '🇹🇱', pt: 'Timor-Leste', en: 'Timor-Leste', es: 'Timor Oriental' },
+    { code: 'TG', flag: '🇹🇬', pt: 'Togo', en: 'Togo', es: 'Togo' },
+    { code: 'TO', flag: '🇹🇴', pt: 'Tonga', en: 'Tonga', es: 'Tonga' },
+    { code: 'TT', flag: '🇹🇹', pt: 'Trinidad e Tobago', en: 'Trinidad and Tobago', es: 'Trinidad y Tobago' },
+    { code: 'TN', flag: '🇹🇳', pt: 'Tunísia', en: 'Tunisia', es: 'Túnez' },
+    { code: 'TM', flag: '🇹🇲', pt: 'Turcomenistão', en: 'Turkmenistan', es: 'Turkmenistán' },
+    { code: 'TR', flag: '🇹🇷', pt: 'Turquia', en: 'Türkiye', es: 'Turquía' },
+    { code: 'TV', flag: '🇹🇻', pt: 'Tuvalu', en: 'Tuvalu', es: 'Tuvalu' },
+    { code: 'UA', flag: '🇺🇦', pt: 'Ucrânia', en: 'Ukraine', es: 'Ucrania' },
+    { code: 'UG', flag: '🇺🇬', pt: 'Uganda', en: 'Uganda', es: 'Uganda' },
+    { code: 'UY', flag: '🇺🇾', pt: 'Uruguai', en: 'Uruguay', es: 'Uruguay' },
+    { code: 'UZ', flag: '🇺🇿', pt: 'Uzbequistão', en: 'Uzbekistan', es: 'Uzbekistán' },
+    { code: 'VU', flag: '🇻🇺', pt: 'Vanuatu', en: 'Vanuatu', es: 'Vanuatu' },
+    { code: 'VA', flag: '🇻🇦', pt: 'Vaticano', en: 'Vatican City', es: 'Ciudad del Vaticano' },
+    { code: 'VE', flag: '🇻🇪', pt: 'Venezuela', en: 'Venezuela', es: 'Venezuela' },
+    { code: 'VN', flag: '🇻🇳', pt: 'Vietnã', en: 'Vietnam', es: 'Vietnam' },
+    { code: 'ZM', flag: '🇿🇲', pt: 'Zâmbia', en: 'Zambia', es: 'Zambia' },
+    { code: 'ZW', flag: '🇿🇼', pt: 'Zimbábue', en: 'Zimbabwe', es: 'Zimbabue' },
+    // Territórios e regiões adicionais
+    { code: 'HK', flag: '🇭🇰', pt: 'Hong Kong', en: 'Hong Kong', es: 'Hong Kong' },
+    { code: 'MO', flag: '🇲🇴', pt: 'Macau', en: 'Macao', es: 'Macao' },
+    { code: 'TW', flag: '🇹🇼', pt: 'Taiwan', en: 'Taiwan', es: 'Taiwán' },
+    { code: 'PR', flag: '🇵🇷', pt: 'Porto Rico', en: 'Puerto Rico', es: 'Puerto Rico' },
+    { code: 'PS', flag: '🇵🇸', pt: 'Palestina', en: 'Palestine', es: 'Palestina' },
+    { code: 'XK', flag: '🇽🇰', pt: 'Kosovo', en: 'Kosovo', es: 'Kosovo' },
+    { code: 'OTHER', flag: '🌍', pt: 'Outro país / região', en: 'Other country / region', es: 'Otro país / región' }
   ];
+
+  const COUNTRY_MAP = {};
+  COUNTRY_CATALOG.forEach((item) => {
+    COUNTRY_MAP[item.code] = item;
+  });
+  const COUNTRY_CODES = COUNTRY_CATALOG.map((item) => item.code);
+
+  const DIFFICULTY_PRESETS = {
+    easy: {
+      id: 'easy',
+      speedMult: 0.78,
+      spawnMult: 0.76,
+      playerSpeedMult: 1.05,
+      scoreMult: 0.85,
+      hitboxPadding: 3.5
+    },
+    normal: {
+      id: 'normal',
+      speedMult: 1.0,
+      spawnMult: 1.0,
+      playerSpeedMult: 1.0,
+      scoreMult: 1.0,
+      hitboxPadding: 1.5
+    },
+    hard: {
+      id: 'hard',
+      speedMult: 1.24,
+      spawnMult: 1.26,
+      playerSpeedMult: 1.08,
+      scoreMult: 1.3,
+      hitboxPadding: 0.5
+    },
+    extreme: {
+      id: 'extreme',
+      speedMult: 1.48,
+      spawnMult: 1.52,
+      playerSpeedMult: 1.14,
+      scoreMult: 1.65,
+      hitboxPadding: 0
+    }
+  };
+
+  const BASE_CHALLENGES = [
+    { kind: 'crystals', isSwarm: false },
+    { kind: 'survive', isSwarm: false },
+    { kind: 'pulseKills', isSwarm: false },
+    { kind: 'score', isSwarm: false },
+    { kind: 'crystals', isSwarm: true }
+  ];
+
+  function getLang() {
+    return LANGUAGES[languageKey] || LANGUAGES.pt;
+  }
+
+  function getCountryLabel(code = countryCode) {
+    const entry = COUNTRY_MAP[code] || COUNTRY_MAP.OTHER;
+    if (languageKey === 'en') return `${entry.flag} ${entry.en}`;
+    if (languageKey === 'es') return `${entry.flag} ${entry.es}`;
+    return `${entry.flag} ${entry.pt}`;
+  }
+
+  function getChallengeForLevel(levelNumber) {
+    const lang = getLang();
+    const level = Math.max(1, Math.floor(levelNumber));
+    const tier = Math.floor((level - 1) / 5) + 1;
+    const tierStep = tier - 1;
+    const cycleIndex = (level - 1) % BASE_CHALLENGES.length;
+    const template = BASE_CHALLENGES[cycleIndex];
+
+    const speedMult = 1 + tierStep * 0.22;
+    const spawnMult = 1 + tierStep * 0.24;
+
+    let target = 0;
+    let baseName = '';
+    let goalLabel = '';
+
+    if (template.kind === 'crystals') {
+      target = 6 + tierStep * 3 + (template.isSwarm ? 2 : 0);
+      baseName = template.isSwarm ? lang.challenges.crystals.swarmName : lang.challenges.crystals.name;
+      goalLabel = lang.challenges.crystals.goal(target);
+    } else if (template.kind === 'survive') {
+      target = 18 + tierStep * 6;
+      baseName = lang.challenges.survive.name;
+      goalLabel = lang.challenges.survive.goal(target);
+    } else if (template.kind === 'pulseKills') {
+      target = 6 + tierStep * 3;
+      baseName = lang.challenges.pulseKills.name;
+      goalLabel = lang.challenges.pulseKills.goal(target);
+    } else {
+      target = 420 + tierStep * 220;
+      baseName = lang.challenges.score.name;
+      goalLabel = lang.challenges.score.goal(target);
+    }
+
+    return {
+      level,
+      tier,
+      baseName,
+      name: `${baseName}`,
+      kind: template.kind,
+      target,
+      goalLabel,
+      speedMult,
+      spawnMult
+    };
+  }
 
   // =========================================================================
   // 4. REFERÊNCIAS DE DOM E ESTADO DO JOGO
@@ -271,8 +972,12 @@
   let gameState = 'menu';
   let previousStateBeforePause = 'playing';
   let gameMode = 'record';
+  let difficultyKey = 'normal';
+  let languageKey = 'pt';
+  let countryCode = 'BR';
+  let screenShakeEnabled = true;
   let unlockedChallengeLevel = 1;
-  let currentChallengeLevelIndex = 0;
+  let currentChallengeLevel = 1;
 
   let viewWidth = window.innerWidth;
   let viewHeight = window.innerHeight;
@@ -287,9 +992,13 @@
   let screenShake = 0;
   let hitFlash = 0;
 
+  // Configuração exigente para carregar o Pulso Protetor
   const PULSE_DURATION = 2.6;
-  const PULSE_PASSIVE_CHARGE_PER_SEC = 7.5;
-  let pulseCharge = 45;
+  const PULSE_INITIAL_CHARGE = 8;
+  const PULSE_PASSIVE_CHARGE_PER_SEC = 1.4;
+  const PULSE_CRYSTAL_CHARGE = 7.5;
+
+  let pulseCharge = PULSE_INITIAL_CHARGE;
   let pulseActiveTimer = 0;
   let pulseWaveRadius = 0;
   let pulseWaveAlpha = 0;
@@ -330,6 +1039,25 @@
   let obstacleSpawnTimer = 0;
   let crystalSpawnTimer = 0;
   const bgStars = [];
+
+  // Controles de dificuldade, botão ⚙️ no canto superior direito e modal de configurações
+  let difficultyTitleEl = null;
+  let difficultyHintEl = null;
+  const difficultyButtons = {};
+
+  let topRightGearBtn = null;
+  let settingsModalEl = null;
+  let settingsTitleEl = null;
+  let settingsSubtitleEl = null;
+  let settingsLangLabelEl = null;
+  let settingsLangSelectEl = null;
+  let settingsCountryLabelEl = null;
+  let settingsCountrySelectEl = null;
+  let settingsSoundLabelEl = null;
+  let settingsSoundToggleBtn = null;
+  let settingsShakeLabelEl = null;
+  let settingsShakeToggleBtn = null;
+  let settingsCloseBtn = null;
 
   function createMeteorShape() {
     const vertices = [];
@@ -392,11 +1120,14 @@
   }), 90);
 
   // =========================================================================
-  // 5. PERSISTÊNCIA E UI
+  // 5. PERSISTÊNCIA, CONFIGURAÇÕES (IDIOMA/PAÍS), DIFICULDADE E UI
   // =========================================================================
+  function getDifficulty() {
+    return DIFFICULTY_PRESETS[difficultyKey] || DIFFICULTY_PRESETS.normal;
+  }
+
   function getActiveChallenge() {
-    const idx = Math.max(0, Math.min(CHALLENGE_LEVELS.length - 1, currentChallengeLevelIndex));
-    return CHALLENGE_LEVELS[idx];
+    return getChallengeForLevel(currentChallengeLevel);
   }
 
   function getChallengeProgressValue() {
@@ -419,13 +1150,41 @@
     try {
       const savedLvl = parseInt(localStorage.getItem('neon_pulse_unlocked_level_v1') || '1', 10);
       if (Number.isFinite(savedLvl) && savedLvl >= 1) {
-        unlockedChallengeLevel = Math.min(CHALLENGE_LEVELS.length, savedLvl);
+        unlockedChallengeLevel = savedLvl;
       }
     } catch (_) {
       unlockedChallengeLevel = 1;
     }
 
-    currentChallengeLevelIndex = unlockedChallengeLevel - 1;
+    try {
+      const savedDiff = localStorage.getItem('neon_pulse_difficulty_v1');
+      if (savedDiff && DIFFICULTY_PRESETS[savedDiff]) {
+        difficultyKey = savedDiff;
+      }
+    } catch (_) {}
+
+    try {
+      const savedLang = localStorage.getItem('neon_pulse_language_v1');
+      if (savedLang && LANGUAGES[savedLang]) {
+        languageKey = savedLang;
+      }
+    } catch (_) {}
+
+    try {
+      const savedCountry = localStorage.getItem('neon_pulse_country_v1');
+      if (savedCountry && COUNTRY_MAP[savedCountry]) {
+        countryCode = savedCountry;
+      }
+    } catch (_) {}
+
+    try {
+      const savedShake = localStorage.getItem('neon_pulse_shake_v1');
+      if (savedShake !== null) {
+        screenShakeEnabled = savedShake === 'true';
+      }
+    } catch (_) {}
+
+    currentChallengeLevel = unlockedChallengeLevel;
     bestEl.textContent = String(bestScore);
   }
 
@@ -441,22 +1200,455 @@
     } catch (_) {}
   }
 
+  function saveDifficulty(diffId) {
+    try {
+      localStorage.setItem('neon_pulse_difficulty_v1', diffId);
+    } catch (_) {}
+  }
+
+  function saveLanguage(langId) {
+    try {
+      localStorage.setItem('neon_pulse_language_v1', langId);
+    } catch (_) {}
+  }
+
+  function saveCountry(code) {
+    try {
+      localStorage.setItem('neon_pulse_country_v1', code);
+    } catch (_) {}
+  }
+
+  function saveScreenShake(enabled) {
+    try {
+      localStorage.setItem('neon_pulse_shake_v1', String(enabled));
+    } catch (_) {}
+  }
+
+  function styleSectionLabel(el) {
+    el.style.fontSize = '11px';
+    el.style.fontWeight = '700';
+    el.style.letterSpacing = '0.08em';
+    el.style.textTransform = 'uppercase';
+    el.style.color = '#9fb4d8';
+    el.style.marginBottom = '6px';
+  }
+
+  function styleSelectElement(selectEl) {
+    selectEl.style.width = '100%';
+    selectEl.style.padding = '10px 12px';
+    selectEl.style.borderRadius = '11px';
+    selectEl.style.border = '1px solid rgba(44, 245, 255, 0.35)';
+    selectEl.style.background = '#0c1529';
+    selectEl.style.color = '#eef6ff';
+    selectEl.style.fontSize = '13.5px';
+    selectEl.style.fontWeight = '600';
+    selectEl.style.cursor = 'pointer';
+    selectEl.style.outline = 'none';
+  }
+
+  function openSettingsModal() {
+    sound.ensureContext();
+    sound.playClick();
+    if (!settingsModalEl) buildSettingsModal();
+    syncLocalizationAndSettingsUI();
+    settingsModalEl.style.display = 'flex';
+    settingsModalEl.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeSettingsModal() {
+    sound.playClick();
+    if (settingsModalEl) {
+      settingsModalEl.style.display = 'none';
+      settingsModalEl.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function buildTopRightSettingsButton() {
+    if (document.getElementById('top-right-settings-btn')) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'top-right-settings-btn';
+    btn.type = 'button';
+    btn.textContent = '⚙️';
+    btn.style.position = 'fixed';
+    btn.style.top = 'calc(14px + env(safe-area-inset-top, 0px))';
+    btn.style.right = 'calc(14px + env(safe-area-inset-right, 0px))';
+    btn.style.zIndex = '9995';
+    btn.style.width = '44px';
+    btn.style.height = '44px';
+    btn.style.borderRadius = '14px';
+    btn.style.border = '1px solid rgba(44, 245, 255, 0.36)';
+    btn.style.background = 'rgba(11, 19, 38, 0.84)';
+    btn.style.backdropFilter = 'blur(8px)';
+    btn.style.color = '#eef6ff';
+    btn.style.fontSize = '21px';
+    btn.style.lineHeight = '1';
+    btn.style.display = 'flex';
+    btn.style.alignItems = 'center';
+    btn.style.justifyContent = 'center';
+    btn.style.cursor = 'pointer';
+    btn.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(44, 245, 255, 0.14)';
+    btn.style.transition = 'transform 0.14s ease, border-color 0.14s ease, background 0.14s ease';
+
+    btn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      btn.style.transform = 'scale(0.94)';
+    });
+
+    btn.addEventListener('pointerup', () => {
+      btn.style.transform = 'scale(1)';
+    });
+
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = 'scale(1)';
+    });
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openSettingsModal();
+    });
+
+    document.body.appendChild(btn);
+    topRightGearBtn = btn;
+  }
+
+  function buildSettingsModal() {
+    if (document.getElementById('game-settings-modal')) return;
+
+    const modal = document.createElement('div');
+    modal.id = 'game-settings-modal';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.style.position = 'fixed';
+    modal.style.inset = '0';
+    modal.style.zIndex = '9999';
+    modal.style.display = 'none';
+    modal.style.alignItems = 'center';
+    modal.style.justifyContent = 'center';
+    modal.style.padding = '18px';
+    modal.style.background = 'rgba(4, 7, 16, 0.84)';
+    modal.style.backdropFilter = 'blur(10px)';
+
+    const card = document.createElement('div');
+    card.style.width = '100%';
+    card.style.maxWidth = '410px';
+    card.style.background = 'linear-gradient(180deg, rgba(16, 26, 52, 0.98), rgba(10, 16, 34, 0.98))';
+    card.style.border = '1px solid rgba(44, 245, 255, 0.32)';
+    card.style.borderRadius = '20px';
+    card.style.padding = '22px 20px';
+    card.style.boxShadow = '0 20px 55px rgba(0, 0, 0, 0.65), 0 0 28px rgba(44, 245, 255, 0.14)';
+    card.style.color = '#eef6ff';
+    card.style.textAlign = 'left';
+
+    settingsTitleEl = document.createElement('h2');
+    settingsTitleEl.style.margin = '0 0 4px';
+    settingsTitleEl.style.fontSize = '20px';
+    settingsTitleEl.style.fontWeight = '800';
+    settingsTitleEl.style.color = '#ffffff';
+
+    settingsSubtitleEl = document.createElement('p');
+    settingsSubtitleEl.style.margin = '0 0 16px';
+    settingsSubtitleEl.style.fontSize = '13px';
+    settingsSubtitleEl.style.color = '#9fb4d8';
+
+    // Idioma
+    const langGroup = document.createElement('div');
+    langGroup.style.marginBottom = '14px';
+    settingsLangLabelEl = document.createElement('div');
+    styleSectionLabel(settingsLangLabelEl);
+
+    settingsLangSelectEl = document.createElement('select');
+    styleSelectElement(settingsLangSelectEl);
+    LANGUAGE_CODES.forEach((code) => {
+      const opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = LANGUAGES[code].nativeName;
+      settingsLangSelectEl.appendChild(opt);
+    });
+    settingsLangSelectEl.addEventListener('change', (e) => {
+      setLanguage(e.target.value);
+    });
+    langGroup.appendChild(settingsLangLabelEl);
+    langGroup.appendChild(settingsLangSelectEl);
+
+    // País (catálogo completo)
+    const countryGroup = document.createElement('div');
+    countryGroup.style.marginBottom = '16px';
+    settingsCountryLabelEl = document.createElement('div');
+    styleSectionLabel(settingsCountryLabelEl);
+
+    settingsCountrySelectEl = document.createElement('select');
+    styleSelectElement(settingsCountrySelectEl);
+    COUNTRY_CODES.forEach((code) => {
+      const opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = getCountryLabel(code);
+      settingsCountrySelectEl.appendChild(opt);
+    });
+    settingsCountrySelectEl.addEventListener('change', (e) => {
+      setCountry(e.target.value);
+    });
+    countryGroup.appendChild(settingsCountryLabelEl);
+    countryGroup.appendChild(settingsCountrySelectEl);
+
+    // Toggles de Áudio e Tremor de Tela
+    const togglesBox = document.createElement('div');
+    togglesBox.style.display = 'grid';
+    togglesBox.style.gap = '10px';
+    togglesBox.style.marginBottom = '18px';
+    togglesBox.style.padding = '12px';
+    togglesBox.style.borderRadius = '12px';
+    togglesBox.style.background = 'rgba(8, 14, 28, 0.72)';
+    togglesBox.style.border = '1px solid rgba(156, 250, 255, 0.14)';
+
+    function createToggleRow() {
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.alignItems = 'center';
+      row.style.justifyContent = 'space-between';
+      row.style.gap = '10px';
+
+      const label = document.createElement('span');
+      label.style.fontSize = '13px';
+      label.style.fontWeight = '600';
+      label.style.color = '#dce8ff';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.style.padding = '6px 12px';
+      btn.style.borderRadius = '999px';
+      btn.style.border = '1px solid rgba(44, 245, 255, 0.35)';
+      btn.style.fontSize = '12px';
+      btn.style.fontWeight = '700';
+      btn.style.cursor = 'pointer';
+      btn.style.minWidth = '92px';
+
+      row.appendChild(label);
+      row.appendChild(btn);
+      return { row, label, btn };
+    }
+
+    const soundRow = createToggleRow();
+    settingsSoundLabelEl = soundRow.label;
+    settingsSoundToggleBtn = soundRow.btn;
+    settingsSoundToggleBtn.addEventListener('click', () => {
+      sound.toggleMute();
+      renderSoundButton();
+      syncLocalizationAndSettingsUI();
+    });
+
+    const shakeRow = createToggleRow();
+    settingsShakeLabelEl = shakeRow.label;
+    settingsShakeToggleBtn = shakeRow.btn;
+    settingsShakeToggleBtn.addEventListener('click', () => {
+      sound.ensureContext();
+      sound.playClick();
+      screenShakeEnabled = !screenShakeEnabled;
+      if (!screenShakeEnabled) screenShake = 0;
+      saveScreenShake(screenShakeEnabled);
+      syncLocalizationAndSettingsUI();
+    });
+
+    togglesBox.appendChild(soundRow.row);
+    togglesBox.appendChild(shakeRow.row);
+
+    settingsCloseBtn = document.createElement('button');
+    settingsCloseBtn.type = 'button';
+    settingsCloseBtn.style.width = '100%';
+    settingsCloseBtn.style.padding = '12px 16px';
+    settingsCloseBtn.style.borderRadius = '12px';
+    settingsCloseBtn.style.border = 'none';
+    settingsCloseBtn.style.background = 'linear-gradient(135deg, #2cf5ff, #38ff9c)';
+    settingsCloseBtn.style.color = '#061021';
+    settingsCloseBtn.style.fontSize = '14px';
+    settingsCloseBtn.style.fontWeight = '800';
+    settingsCloseBtn.style.cursor = 'pointer';
+    settingsCloseBtn.addEventListener('click', closeSettingsModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeSettingsModal();
+    });
+
+    card.appendChild(settingsTitleEl);
+    card.appendChild(settingsSubtitleEl);
+    card.appendChild(langGroup);
+    card.appendChild(countryGroup);
+    card.appendChild(togglesBox);
+    card.appendChild(settingsCloseBtn);
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+    settingsModalEl = modal;
+  }
+
+  function buildMenuControls() {
+    if (!startOverlay) return;
+    const anchor = modeDescriptionEl ? modeDescriptionEl.parentNode : startOverlay;
+    if (!anchor || document.getElementById('menu-difficulty-and-settings')) return;
+
+    const container = document.createElement('div');
+    container.id = 'menu-difficulty-and-settings';
+    container.style.margin = '10px 0 8px';
+    container.style.textAlign = 'center';
+
+    difficultyTitleEl = document.createElement('div');
+    styleSectionLabel(difficultyTitleEl);
+
+    const diffRow = document.createElement('div');
+    diffRow.style.display = 'grid';
+    diffRow.style.gridTemplateColumns = 'repeat(4, minmax(0, 1fr))';
+    diffRow.style.gap = '6px';
+
+    Object.keys(DIFFICULTY_PRESETS).forEach((id) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.style.padding = '7px 5px';
+      btn.style.borderRadius = '10px';
+      btn.style.border = '1px solid rgba(156, 250, 255, 0.22)';
+      btn.style.background = 'rgba(13, 23, 45, 0.75)';
+      btn.style.color = '#dce8ff';
+      btn.style.fontSize = '12px';
+      btn.style.fontWeight = '700';
+      btn.style.cursor = 'pointer';
+      btn.style.transition = 'all 0.15s ease';
+      btn.addEventListener('click', () => setDifficulty(id));
+      difficultyButtons[id] = btn;
+      diffRow.appendChild(btn);
+    });
+
+    difficultyHintEl = document.createElement('div');
+    difficultyHintEl.style.fontSize = '11.5px';
+    difficultyHintEl.style.color = '#8ea6cf';
+    difficultyHintEl.style.marginTop = '6px';
+    difficultyHintEl.style.minHeight = '16px';
+
+    container.appendChild(difficultyTitleEl);
+    container.appendChild(diffRow);
+    container.appendChild(difficultyHintEl);
+
+    if (modeDescriptionEl && modeDescriptionEl.nextSibling) {
+      anchor.insertBefore(container, modeDescriptionEl.nextSibling);
+    } else {
+      anchor.appendChild(container);
+    }
+  }
+
+  function applyToggleBtnStyle(btn, isOn) {
+    if (!btn) return;
+    const lang = getLang();
+    btn.textContent = isOn ? lang.enabledLabel : lang.disabledLabel;
+    btn.style.background = isOn ? 'rgba(56, 255, 156, 0.2)' : 'rgba(255, 46, 147, 0.16)';
+    btn.style.borderColor = isOn ? '#38ff9c' : 'rgba(255, 46, 147, 0.45)';
+    btn.style.color = isOn ? '#b8ffda' : '#ffb8d9';
+  }
+
+  function syncLocalizationAndSettingsUI() {
+    const lang = getLang();
+    const diff = getDifficulty();
+
+    if (topRightGearBtn) {
+      topRightGearBtn.title = lang.settingsBtn;
+      topRightGearBtn.setAttribute('aria-label', lang.settingsBtn);
+    }
+
+    if (modeRecordBtn) modeRecordBtn.textContent = lang.modeRecordBtn;
+    if (modeChallengeBtn) modeChallengeBtn.textContent = lang.modeChallengeBtn;
+    if (resumeBtn) resumeBtn.textContent = lang.resumeBtn;
+    if (restartFromPauseBtn) restartFromPauseBtn.textContent = lang.restartBtn;
+    if (menuBtn) menuBtn.textContent = lang.menuBtn;
+
+    const pauseHeading = pauseOverlay ? pauseOverlay.querySelector('h2') : null;
+    if (pauseHeading) pauseHeading.textContent = lang.pauseTitle;
+
+    if (difficultyTitleEl) difficultyTitleEl.textContent = lang.difficultyLabel;
+
+    Object.entries(difficultyButtons).forEach(([id, btn]) => {
+      const selected = id === diff.id;
+      const dText = lang.difficulties[id];
+      btn.textContent = dText ? dText.label : id;
+      btn.classList.toggle('selected', selected);
+      btn.style.background = selected
+        ? 'linear-gradient(135deg, rgba(44, 245, 255, 0.26), rgba(56, 255, 156, 0.2))'
+        : 'rgba(13, 23, 45, 0.75)';
+      btn.style.borderColor = selected ? '#2cf5ff' : 'rgba(156, 250, 255, 0.22)';
+      btn.style.color = selected ? '#ffffff' : '#c3d5f5';
+      btn.style.boxShadow = selected ? '0 0 12px rgba(44, 245, 255, 0.22)' : 'none';
+    });
+
+    if (difficultyHintEl) {
+      const dText = lang.difficulties[diff.id] || lang.difficulties.normal;
+      difficultyHintEl.textContent = `${dText.label} (${diff.scoreMult.toFixed(2).replace('.', ',')}x) — ${dText.summary}`;
+    }
+
+    if (settingsModalEl) {
+      settingsTitleEl.textContent = lang.settingsTitle;
+      settingsSubtitleEl.textContent = lang.settingsSubtitle;
+      settingsLangLabelEl.textContent = lang.languageLabel;
+      settingsCountryLabelEl.textContent = lang.countryLabel;
+      settingsSoundLabelEl.textContent = lang.soundEffectsLabel;
+      settingsShakeLabelEl.textContent = lang.screenShakeLabel;
+      settingsCloseBtn.textContent = lang.closeSettingsBtn;
+
+      settingsLangSelectEl.value = languageKey;
+
+      Array.from(settingsCountrySelectEl.options).forEach((opt) => {
+        opt.textContent = getCountryLabel(opt.value);
+      });
+      settingsCountrySelectEl.value = countryCode;
+
+      applyToggleBtnStyle(settingsSoundToggleBtn, !sound.muted);
+      applyToggleBtnStyle(settingsShakeToggleBtn, screenShakeEnabled);
+    }
+
+    renderSoundButton();
+  }
+
+  function setDifficulty(diffId) {
+    if (!DIFFICULTY_PRESETS[diffId]) return;
+    sound.ensureContext();
+    sound.playClick();
+    difficultyKey = diffId;
+    saveDifficulty(diffId);
+    syncLocalizationAndSettingsUI();
+  }
+
+  function setLanguage(langId) {
+    if (!LANGUAGES[langId]) return;
+    sound.ensureContext();
+    sound.playClick();
+    languageKey = langId;
+    saveLanguage(langId);
+    syncModeMenuUI();
+    updateHud();
+  }
+
+  function setCountry(code) {
+    if (!COUNTRY_MAP[code]) return;
+    sound.ensureContext();
+    sound.playClick();
+    countryCode = code;
+    saveCountry(code);
+    syncLocalizationAndSettingsUI();
+  }
+
   function syncModeMenuUI() {
+    const lang = getLang();
     const isChallenge = gameMode === 'challenge';
     modeRecordBtn.classList.toggle('selected', !isChallenge);
     modeChallengeBtn.classList.toggle('selected', isChallenge);
     challengeMenuBoxEl.classList.toggle('show', isChallenge);
 
     if (!isChallenge) {
-      modeDescriptionEl.textContent = 'Modo Recorde: pilote sua nave, sobreviva o máximo que puder e bata sua maior pontuação.';
-      startBtn.textContent = 'Jogar';
+      modeDescriptionEl.textContent = lang.recordDesc;
+      startBtn.textContent = lang.playBtn;
     } else {
       const ch = getActiveChallenge();
-      modeDescriptionEl.textContent = `Você está no Nível ${ch.level} de ${CHALLENGE_LEVELS.length}. Conclua este nível para liberar o próximo!`;
-      menuLevelTitleEl.textContent = `Nível ${ch.level}: ${ch.name}`;
-      menuLevelGoalEl.textContent = `Objetivo: ${ch.goalLabel}`;
-      startBtn.textContent = `Iniciar Nível ${ch.level}`;
+      const nextDifficultyLevel = ch.tier * 5 + 1;
+      modeDescriptionEl.textContent = lang.challengeDesc(ch.level, ch.tier, nextDifficultyLevel);
+      menuLevelTitleEl.textContent = lang.menuLevelTitle(ch.level, ch.name, ch.tier);
+      menuLevelGoalEl.textContent = lang.menuLevelGoal(ch.goalLabel);
+      startBtn.textContent = lang.startChallengeBtn(ch.level);
     }
+
+    syncLocalizationAndSettingsUI();
   }
 
   function setMode(mode) {
@@ -464,15 +1656,16 @@
     sound.playClick();
     gameMode = mode;
     if (mode === 'challenge') {
-      currentChallengeLevelIndex = Math.max(0, Math.min(CHALLENGE_LEVELS.length - 1, unlockedChallengeLevel - 1));
+      currentChallengeLevel = Math.max(1, unlockedChallengeLevel);
     }
     syncModeMenuUI();
     updateHud();
   }
 
   function renderSoundButton() {
+    const lang = getLang();
     soundBtn.classList.toggle('muted', sound.muted);
-    soundBtn.title = sound.muted ? 'Ativar som' : 'Silenciar som';
+    soundBtn.title = sound.muted ? lang.soundOn : lang.soundOff;
     soundBtn.setAttribute('aria-label', soundBtn.title);
     if (sound.muted) {
       soundBtn.innerHTML = `
@@ -544,22 +1737,23 @@
   }
 
   function updateHud() {
+    const lang = getLang();
     const isChallenge = gameMode === 'challenge';
     challengeHudPillEl.classList.toggle('show', isChallenge);
 
     if (!isChallenge) {
-      primaryStatLabelEl.textContent = 'Pontos';
-      secondaryStatLabelEl.textContent = 'Recorde';
+      primaryStatLabelEl.textContent = lang.pointsStat;
+      secondaryStatLabelEl.textContent = lang.recordStat;
       scoreEl.textContent = String(Math.floor(score));
       bestEl.textContent = String(bestScore);
     } else {
       const ch = getActiveChallenge();
       const prog = Math.min(ch.target, getChallengeProgressValue());
-      primaryStatLabelEl.textContent = 'Pontos';
-      secondaryStatLabelEl.textContent = 'Nível';
+      primaryStatLabelEl.textContent = lang.pointsStat;
+      secondaryStatLabelEl.textContent = lang.tierStat;
       scoreEl.textContent = String(Math.floor(score));
-      bestEl.textContent = `${ch.level}/${CHALLENGE_LEVELS.length}`;
-      challengeLevelLabelEl.textContent = `Nível ${ch.level}`;
+      bestEl.textContent = `${ch.tier}x`;
+      challengeLevelLabelEl.textContent = `${lang.levelPrefix} ${ch.level}`;
       challengeProgressTextEl.textContent = ch.kind === 'survive' ? `${prog}/${ch.target}s` : `${prog}/${ch.target}`;
     }
 
@@ -572,7 +1766,7 @@
       const pct = Math.max(0, Math.min(100, (pulseActiveTimer / PULSE_DURATION) * 100));
       pulseBarFillEl.style.width = `${pct}%`;
       pulseBarFillEl.classList.add('active');
-      pulseStatusEl.textContent = 'ATIVO!';
+      pulseStatusEl.textContent = lang.pulseActive;
       pulseStatusEl.className = 'active';
       pulseBtnSubEl.textContent = `${pulseActiveTimer.toFixed(1)}s`;
     } else {
@@ -580,9 +1774,9 @@
       pulseBarFillEl.style.width = `${pct}%`;
       pulseBarFillEl.classList.remove('active');
       if (pulseCharge >= 100) {
-        pulseStatusEl.textContent = 'PRONTO';
+        pulseStatusEl.textContent = lang.pulseReady;
         pulseStatusEl.className = 'ready';
-        pulseBtnSubEl.textContent = 'ATIVAR';
+        pulseBtnSubEl.textContent = lang.pulseActivate;
       } else {
         pulseStatusEl.textContent = `${Math.floor(pct)}%`;
         pulseStatusEl.className = '';
@@ -604,11 +1798,11 @@
     pulseKillsInRun = 0;
     screenShake = 0;
     hitFlash = 0;
-    pulseCharge = 45;
+    pulseCharge = PULSE_INITIAL_CHARGE;
     pulseActiveTimer = 0;
     pulseWaveRadius = 0;
     pulseWaveAlpha = 0;
-    obstacleSpawnTimer = 0.35;
+    obstacleSpawnTimer = 0.25;
     crystalSpawnTimer = 0.75;
 
     player.x = viewWidth * 0.5;
@@ -661,37 +1855,32 @@
 
   function completeChallengeLevel() {
     if (gameState !== 'playing' || gameMode !== 'challenge') return;
+    const lang = getLang();
     const ch = getActiveChallenge();
     gameState = 'levelclear';
     clearKeys();
     sound.playLevelClear();
     spawnBurst(player.x, player.y, '#38ff9c', 26, 230);
 
-    const hasNextLevel = currentChallengeLevelIndex < CHALLENGE_LEVELS.length - 1;
-    if (hasNextLevel) {
-      const nextLvlNumber = ch.level + 1;
-      if (nextLvlNumber > unlockedChallengeLevel) {
-        unlockedChallengeLevel = nextLvlNumber;
-        saveUnlockedLevel(unlockedChallengeLevel);
-      }
-      endBadgeEl.textContent = `Nível ${ch.level} Concluído`;
-      endTitleEl.textContent = 'Fase Superada!';
-      endSubtitleEl.textContent = `Você cumpriu: ${ch.goalLabel}. O Nível ${nextLvlNumber} agora está liberado!`;
-      finalLeftLabelEl.textContent = 'Meta';
-      finalRightLabelEl.textContent = 'Próximo';
-      finalScoreEl.textContent = `${ch.target}/${ch.target}`;
-      finalBestEl.textContent = `Nível ${nextLvlNumber}`;
-      retryBtn.textContent = `Ir para Nível ${nextLvlNumber}`;
-    } else {
-      endBadgeEl.textContent = 'Todos os Níveis Concluídos';
-      endTitleEl.textContent = 'Campeão Neon!';
-      endSubtitleEl.textContent = 'Você superou todos os desafios disponíveis. Deseja rejogar a campanha?';
-      finalLeftLabelEl.textContent = 'Pontos';
-      finalRightLabelEl.textContent = 'Níveis';
-      finalScoreEl.textContent = String(Math.floor(score));
-      finalBestEl.textContent = `${CHALLENGE_LEVELS.length}/${CHALLENGE_LEVELS.length}`;
-      retryBtn.textContent = 'Jogar Nível 1';
+    const nextLvlNumber = ch.level + 1;
+    const nextChallenge = getChallengeForLevel(nextLvlNumber);
+    const tierIncreased = nextChallenge.tier > ch.tier;
+
+    if (nextLvlNumber > unlockedChallengeLevel) {
+      unlockedChallengeLevel = nextLvlNumber;
+      saveUnlockedLevel(unlockedChallengeLevel);
     }
+
+    endBadgeEl.textContent = lang.levelClearedBadge(ch.level);
+    endTitleEl.textContent = tierIncreased ? lang.tierUnlockedTitle(nextChallenge.tier) : lang.levelClearedTitle;
+    endSubtitleEl.textContent = tierIncreased
+      ? lang.tierUnlockedSub(nextLvlNumber, nextChallenge.tier)
+      : lang.levelClearedSub(ch.goalLabel, nextLvlNumber);
+    finalLeftLabelEl.textContent = lang.goalLabel;
+    finalRightLabelEl.textContent = lang.nextLabel;
+    finalScoreEl.textContent = `${ch.target}/${ch.target}`;
+    finalBestEl.textContent = `${lang.levelPrefix} ${nextLvlNumber}`;
+    retryBtn.textContent = lang.nextLevelBtn(nextLvlNumber);
 
     newRecordTagEl.classList.remove('show');
     updateHud();
@@ -701,9 +1890,13 @@
 
   function triggerGameOver() {
     if (gameState === 'gameover' || gameState === 'levelclear') return;
+    const lang = getLang();
+    const diff = getDifficulty();
+    const diffText = lang.difficulties[diff.id] ? lang.difficulties[diff.id].label : diff.id;
+
     gameState = 'gameover';
     clearKeys();
-    screenShake = 14;
+    screenShake = screenShakeEnabled ? 14 : 0;
     hitFlash = 0.45;
     sound.playExplosion();
 
@@ -718,26 +1911,26 @@
       isNewRecord = true;
     }
 
-    endBadgeEl.textContent = 'Nave Destruída';
-    endTitleEl.textContent = 'Game Over';
+    endBadgeEl.textContent = lang.shipDestroyedBadge;
+    endTitleEl.textContent = lang.gameOverTitle;
     newRecordTagEl.classList.toggle('show', isNewRecord);
 
     if (gameMode === 'record') {
-      endSubtitleEl.textContent = 'Sua nave foi atingida no Modo Recorde.';
-      finalLeftLabelEl.textContent = 'Pontuação';
-      finalRightLabelEl.textContent = 'Melhor';
+      endSubtitleEl.textContent = lang.gameOverRecordSub(diffText, getCountryLabel(countryCode));
+      finalLeftLabelEl.textContent = lang.scoreLabel;
+      finalRightLabelEl.textContent = lang.bestLabel;
       finalScoreEl.textContent = String(finalPts);
       finalBestEl.textContent = String(bestScore);
       bestEl.textContent = String(bestScore);
-      retryBtn.textContent = 'Jogar Novamente';
+      retryBtn.textContent = lang.retryBtn;
     } else {
       const ch = getActiveChallenge();
-      endSubtitleEl.textContent = `Você precisa concluir o Nível ${ch.level} (${ch.goalLabel}) para avançar.`;
-      finalLeftLabelEl.textContent = 'Progresso';
-      finalRightLabelEl.textContent = 'Nível Atual';
+      endSubtitleEl.textContent = lang.gameOverChallengeSub(ch.level, ch.goalLabel, ch.tier);
+      finalLeftLabelEl.textContent = lang.progressLabel;
+      finalRightLabelEl.textContent = lang.currentLevelLabel;
       finalScoreEl.textContent = `${Math.min(ch.target, getChallengeProgressValue())}/${ch.target}`;
       finalBestEl.textContent = `${ch.level}`;
-      retryBtn.textContent = `Tentar Nível ${ch.level} Novamente`;
+      retryBtn.textContent = lang.retryChallengeBtn(ch.level);
     }
 
     updateHud();
@@ -746,9 +1939,7 @@
 
   function handleRetryButton() {
     if (gameState === 'levelclear' && gameMode === 'challenge') {
-      currentChallengeLevelIndex = currentChallengeLevelIndex < CHALLENGE_LEVELS.length - 1
-        ? currentChallengeLevelIndex + 1
-        : 0;
+      currentChallengeLevel += 1;
       syncModeMenuUI();
     }
     startGame();
@@ -784,14 +1975,15 @@
 
   function spawnObstacle() {
     const obs = obstaclePool.acquire();
+    const diff = getDifficulty();
     const ch = gameMode === 'challenge' ? getActiveChallenge() : null;
-    const speedMult = ch ? ch.speedMult : 1;
-    const difficulty = Math.min(elapsedTime / 55, 1.5);
+    const speedMult = (ch ? ch.speedMult : 1) * diff.speedMult;
+    const difficulty = Math.min(elapsedTime / 42, 1.95);
     const roll = Math.random();
 
     if (roll < 0.55) {
       obs.kind = 'meteor';
-      obs.radius = 18 + Math.random() * 13;
+      obs.radius = 18 + Math.random() * 14;
       obs.color = '#ff7a33';
       obs.shape = createMeteorShape();
     } else if (roll < 0.85) {
@@ -800,41 +1992,43 @@
       obs.color = '#ff2e93';
     } else {
       obs.kind = 'block';
-      obs.radius = 18 + Math.random() * 10;
+      obs.radius = 18 + Math.random() * 11;
       obs.color = '#ff2e93';
     }
 
     obs.x = obs.radius + 16 + Math.random() * Math.max(40, viewWidth - (obs.radius + 16) * 2);
     obs.y = -obs.radius - 18;
 
-    const baseSpeed = (165 + difficulty * 170) * (0.85 + Math.random() * 0.45) * speedMult;
-    obs.vy = obs.kind === 'orb' ? baseSpeed * 1.18 : baseSpeed;
+    const baseSpeed = (195 + difficulty * 195) * (0.9 + Math.random() * 0.45) * speedMult;
+    obs.vy = obs.kind === 'orb' ? baseSpeed * 1.24 : baseSpeed;
     obs.vx = obs.kind === 'orb'
-      ? ((Math.random() < 0.5 ? -1 : 1) * (50 + Math.random() * 90) * speedMult)
-      : ((Math.random() - 0.5) * 42 * speedMult);
+      ? ((Math.random() < 0.5 ? -1 : 1) * (65 + Math.random() * 105) * speedMult)
+      : ((Math.random() - 0.5) * 55 * speedMult);
 
     obs.rot = Math.random() * Math.PI * 2;
-    obs.rotSpeed = obs.kind === 'orb' ? 0 : ((Math.random() - 0.5) * 3.6);
+    obs.rotSpeed = obs.kind === 'orb' ? 0 : ((Math.random() - 0.5) * 4.4);
   }
 
   function spawnCrystal() {
     const c = crystalPool.acquire();
-    const speedMult = gameMode === 'challenge' ? getActiveChallenge().speedMult : 1;
+    const diff = getDifficulty();
+    const speedMult = (gameMode === 'challenge' ? getActiveChallenge().speedMult : 1) * Math.sqrt(diff.speedMult);
     c.radius = 12;
     c.x = 26 + Math.random() * Math.max(40, viewWidth - 52);
     c.y = -20;
-    c.vy = (135 + Math.random() * 65 + Math.min(elapsedTime * 1.4, 95)) * Math.min(1.45, 0.85 + speedMult * 0.2);
+    c.vy = (145 + Math.random() * 70 + Math.min(elapsedTime * 1.6, 105)) * Math.min(1.85, 0.9 + speedMult * 0.2);
     c.phase = Math.random() * Math.PI * 2;
   }
 
   function activateShieldPulse() {
     if (gameState !== 'playing' || pulseCharge < 100 || pulseActiveTimer > 0) return;
 
+    const diff = getDifficulty();
     pulseCharge = 0;
     pulseActiveTimer = PULSE_DURATION;
     pulseWaveRadius = player.radius;
     pulseWaveAlpha = 0.95;
-    screenShake = 7;
+    if (screenShakeEnabled) screenShake = 7;
     sound.playPulseWave();
 
     spawnBurst(player.x, player.y, '#38ff9c', 22, 240);
@@ -844,7 +2038,7 @@
       const obs = obstaclePool.active[i];
       if (Math.hypot(obs.x - player.x, obs.y - player.y) <= blastRadius + obs.radius) {
         spawnBurst(obs.x, obs.y, obs.color, 10, 180);
-        score += 25;
+        score += 25 * diff.scoreMult;
         pulseKillsInRun += 1;
         obstaclePool.releaseAt(i);
       }
@@ -882,8 +2076,9 @@
   }
 
   function updatePlaying(dt) {
+    const diff = getDifficulty();
     elapsedTime += dt;
-    score += dt * (14 + Math.min(elapsedTime * 0.45, 25));
+    score += dt * (15 + Math.min(elapsedTime * 0.5, 28)) * diff.scoreMult;
 
     if (pulseActiveTimer > 0) {
       pulseActiveTimer = Math.max(0, pulseActiveTimer - dt);
@@ -912,14 +2107,14 @@
 
     if (moveX !== 0 || moveY !== 0) {
       const len = Math.hypot(moveX, moveY);
-      const keyboardSpeed = Math.max(360, viewWidth * 0.85);
+      const keyboardSpeed = Math.max(360, viewWidth * 0.85) * diff.playerSpeedMult;
       player.x = Math.min(Math.max(player.x + (moveX / len) * keyboardSpeed * dt, minX), maxX);
       player.y = Math.min(Math.max(player.y + (moveY / len) * keyboardSpeed * dt, minY), maxY);
       player.targetX = player.x;
       player.targetY = player.y;
       pointerState.hasTarget = false;
     } else if (pointerState.hasTarget) {
-      const followFactor = 1 - Math.exp(-24 * dt);
+      const followFactor = 1 - Math.exp(-24 * diff.playerSpeedMult * dt);
       const clampedTargetX = Math.min(Math.max(player.targetX, minX), maxX);
       const clampedTargetY = Math.min(Math.max(player.targetY, minY), maxY);
       player.x += (clampedTargetX - player.x) * followFactor;
@@ -939,13 +2134,13 @@
     }
 
     const ch = gameMode === 'challenge' ? getActiveChallenge() : null;
-    const spawnMult = ch ? ch.spawnMult : 1;
+    const spawnMult = (ch ? ch.spawnMult : 1) * diff.spawnMult;
 
     obstacleSpawnTimer -= dt;
     if (obstacleSpawnTimer <= 0) {
       spawnObstacle();
-      const interval = Math.max(0.24, (0.78 - elapsedTime * 0.011) / spawnMult);
-      obstacleSpawnTimer = interval * (0.75 + Math.random() * 0.5);
+      const interval = Math.max(0.14, (0.62 - elapsedTime * 0.014) / spawnMult);
+      obstacleSpawnTimer = interval * (0.72 + Math.random() * 0.45);
     }
 
     crystalSpawnTimer -= dt;
@@ -969,8 +2164,8 @@
       if (Math.hypot(c.x - player.x, c.y - player.y) < c.radius + player.radius + 5) {
         crystalCombo += 1;
         crystalsInRun += 1;
-        score += 40 + Math.min(crystalCombo * 10, 60);
-        pulseCharge = Math.min(100, pulseCharge + 24);
+        score += (40 + Math.min(crystalCombo * 10, 60)) * diff.scoreMult;
+        pulseCharge = Math.min(100, pulseCharge + PULSE_CRYSTAL_CHARGE);
         sound.playCrystal(crystalCombo);
         spawnBurst(c.x, c.y, '#38ff9c', 12, 160);
         crystalPool.releaseAt(i);
@@ -998,11 +2193,11 @@
       }
 
       const dist = Math.hypot(obs.x - player.x, obs.y - player.y);
-      if (dist < obs.radius + player.radius - 3) {
+      if (dist < obs.radius + player.radius - diff.hitboxPadding) {
         if (shieldActive) {
-          score += 30;
+          score += 30 * diff.scoreMult;
           pulseKillsInRun += 1;
-          screenShake = Math.max(screenShake, 5);
+          if (screenShakeEnabled) screenShake = Math.max(screenShake, 5);
           sound.playCrystal(2);
           spawnBurst(obs.x, obs.y, '#ffbe2e', 14, 190);
           obstaclePool.releaseAt(i);
@@ -1165,7 +2360,7 @@
   function render() {
     ctx.save();
 
-    if (screenShake > 0.2) {
+    if (screenShakeEnabled && screenShake > 0.2) {
       ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
     }
 
@@ -1385,6 +2580,10 @@
         activateShieldPulse();
       }
     } else if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (settingsModalEl && settingsModalEl.style.display === 'flex') {
+        closeSettingsModal();
+        return;
+      }
       if (gameState === 'playing') pauseGame();
       else if (gameState === 'paused') resumeGame();
     }
@@ -1419,6 +2618,7 @@
   soundBtn.addEventListener('click', () => {
     sound.toggleMute();
     renderSoundButton();
+    syncLocalizationAndSettingsUI();
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -1436,6 +2636,9 @@
   });
 
   loadProgress();
+  buildTopRightSettingsButton();
+  buildMenuControls();
+  buildSettingsModal();
   renderSoundButton();
   resizeCanvas();
   resetRunState();
