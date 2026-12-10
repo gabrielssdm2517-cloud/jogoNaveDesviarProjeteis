@@ -12,6 +12,10 @@
     return;
   }
 
+  // Opcional: informe o endpoint do seu servidor/API de ranking caso queira persistência em nuvem compartilhada.
+  // Quando vazio, o ranking sincroniza localmente e mantém estrutura pronta para HTTP GET/POST.
+  const LEADERBOARD_API_URL = '';
+
   // =========================================================================
   // 1. ÁUDIO SINTETIZADO VIA WEB AUDIO API
   // =========================================================================
@@ -171,7 +175,9 @@
     difficultyLabel: 'Dificuldade',
     settingsBtn: 'Configurações',
     settingsTitle: 'Configurações do Jogo',
-    settingsSubtitle: 'Personalize idioma, país e efeitos da partida.',
+    settingsSubtitle: 'Personalize apelido, idioma, país e efeitos da partida.',
+    nicknameLabel: 'Apelido do piloto',
+    nicknamePlaceholder: 'Ex: AstroBR',
     languageLabel: 'Idioma',
     countryLabel: 'País de origem',
     soundEffectsLabel: 'Efeitos sonoros',
@@ -179,6 +185,12 @@
     enabledLabel: 'Ativado',
     disabledLabel: 'Desativado',
     closeSettingsBtn: 'Concluir',
+    leaderboardTitle: 'Ranking Online',
+    leaderboardBtn: 'Ranking Online',
+    nationalTab: (countryLabel) => `Nacional (${countryLabel})`,
+    internationalTab: 'Internacional',
+    rankingEmpty: 'Nenhum jogador registrado neste ranking ainda.',
+    rankingUpdatedTag: 'Enviado ao ranking!',
     modeRecordBtn: 'Modo Recorde',
     modeChallengeBtn: 'Modo Desafios',
     playBtn: 'Jogar',
@@ -272,7 +284,9 @@
       difficultyLabel: 'Difficulty',
       settingsBtn: 'Settings',
       settingsTitle: 'Game Settings',
-      settingsSubtitle: 'Customize language, country, and match effects.',
+      settingsSubtitle: 'Customize nickname, language, country, and match effects.',
+      nicknameLabel: 'Pilot nickname',
+      nicknamePlaceholder: 'Ex: AstroUS',
       languageLabel: 'Language',
       countryLabel: 'Country of origin',
       soundEffectsLabel: 'Sound effects',
@@ -280,6 +294,12 @@
       enabledLabel: 'Enabled',
       disabledLabel: 'Disabled',
       closeSettingsBtn: 'Done',
+      leaderboardTitle: 'Online Leaderboard',
+      leaderboardBtn: 'Online Leaderboard',
+      nationalTab: (countryLabel) => `National (${countryLabel})`,
+      internationalTab: 'International',
+      rankingEmpty: 'No players recorded in this leaderboard yet.',
+      rankingUpdatedTag: 'Posted to leaderboard!',
       modeRecordBtn: 'Record Mode',
       modeChallengeBtn: 'Challenge Mode',
       playBtn: 'Play',
@@ -355,7 +375,9 @@
       difficultyLabel: 'Dificultad',
       settingsBtn: 'Configuración',
       settingsTitle: 'Configuración del Juego',
-      settingsSubtitle: 'Personaliza idioma, país y efectos de la partida.',
+      settingsSubtitle: 'Personaliza apodo, idioma, país y efectos de la partida.',
+      nicknameLabel: 'Apodo del piloto',
+      nicknamePlaceholder: 'Ej: AstroES',
       languageLabel: 'Idioma',
       countryLabel: 'País de origen',
       soundEffectsLabel: 'Efectos de sonido',
@@ -363,6 +385,12 @@
       enabledLabel: 'Activado',
       disabledLabel: 'Desactivado',
       closeSettingsBtn: 'Listo',
+      leaderboardTitle: 'Ranking Online',
+      leaderboardBtn: 'Ranking Online',
+      nationalTab: (countryLabel) => `Nacional (${countryLabel})`,
+      internationalTab: 'Internacional',
+      rankingEmpty: 'Aún no hay jugadores en este ranking.',
+      rankingUpdatedTag: '¡Enviado al ranking!',
       modeRecordBtn: 'Modo Récord',
       modeChallengeBtn: 'Modo Desafíos',
       playBtn: 'Jugar',
@@ -438,7 +466,8 @@
       difficultyLabel: 'Difficulté',
       settingsBtn: 'Paramètres',
       settingsTitle: 'Paramètres du Jeu',
-      settingsSubtitle: 'Personnalisez la langue, le pays et les effets.',
+      settingsSubtitle: 'Personnalisez pseudo, langue, pays et effets.',
+      nicknameLabel: 'Pseudo du pilote',
       languageLabel: 'Langue',
       countryLabel: 'Pays d’origine',
       soundEffectsLabel: 'Effets sonores',
@@ -446,6 +475,10 @@
       enabledLabel: 'Activé',
       disabledLabel: 'Désactivé',
       closeSettingsBtn: 'Terminé',
+      leaderboardTitle: 'Classement en Ligne',
+      leaderboardBtn: 'Classement en Ligne',
+      nationalTab: (countryLabel) => `National (${countryLabel})`,
+      internationalTab: 'International',
       modeRecordBtn: 'Mode Record',
       modeChallengeBtn: 'Mode Défis',
       playBtn: 'Jouer',
@@ -461,7 +494,8 @@
       difficultyLabel: 'Schwierigkeit',
       settingsBtn: 'Einstellungen',
       settingsTitle: 'Spieleinstellungen',
-      settingsSubtitle: 'Sprache, Land und Effekte anpassen.',
+      settingsSubtitle: 'Spielername, Sprache, Land und Effekte anpassen.',
+      nicknameLabel: 'Pilotenname',
       languageLabel: 'Sprache',
       countryLabel: 'Herkunftsland',
       soundEffectsLabel: 'Soundeffekte',
@@ -469,6 +503,10 @@
       enabledLabel: 'Aktiviert',
       disabledLabel: 'Deaktiviert',
       closeSettingsBtn: 'Fertig',
+      leaderboardTitle: 'Online-Bestenliste',
+      leaderboardBtn: 'Online-Bestenliste',
+      nationalTab: (countryLabel) => `National (${countryLabel})`,
+      internationalTab: 'International',
       modeRecordBtn: 'Rekordmodus',
       modeChallengeBtn: 'Herausforderungen',
       playBtn: 'Spielen',
@@ -484,7 +522,8 @@
       difficultyLabel: 'Difficoltà',
       settingsBtn: 'Impostazioni',
       settingsTitle: 'Impostazioni di Gioco',
-      settingsSubtitle: 'Personalizza lingua, paese ed effetti.',
+      settingsSubtitle: 'Personalizza nickname, lingua, paese ed effetti.',
+      nicknameLabel: 'Nickname pilota',
       languageLabel: 'Lingua',
       countryLabel: 'Paese di origine',
       soundEffectsLabel: 'Effetti sonori',
@@ -492,6 +531,10 @@
       enabledLabel: 'Attivo',
       disabledLabel: 'Disattivo',
       closeSettingsBtn: 'Fatto',
+      leaderboardTitle: 'Classifica Online',
+      leaderboardBtn: 'Classifica Online',
+      nationalTab: (countryLabel) => `Nazionale (${countryLabel})`,
+      internationalTab: 'Internazionale',
       modeRecordBtn: 'Modalità Record',
       modeChallengeBtn: 'Modalità Sfide',
       playBtn: 'Gioca',
@@ -507,7 +550,8 @@
       difficultyLabel: '難易度',
       settingsBtn: '設定',
       settingsTitle: 'ゲーム設定',
-      settingsSubtitle: '言語・出身国・エフェクトを設定します。',
+      settingsSubtitle: 'ニックネーム・言語・出身国・エフェクトを設定します。',
+      nicknameLabel: 'パイロット名',
       languageLabel: '言語',
       countryLabel: '出身国',
       soundEffectsLabel: '効果音',
@@ -515,6 +559,10 @@
       enabledLabel: 'オン',
       disabledLabel: 'オフ',
       closeSettingsBtn: '完了',
+      leaderboardTitle: 'オンラインランキング',
+      leaderboardBtn: 'オンラインランキング',
+      nationalTab: (countryLabel) => `国内 (${countryLabel})`,
+      internationalTab: 'インターナショナル',
       modeRecordBtn: 'レコードモード',
       modeChallengeBtn: 'チャレンジ',
       playBtn: 'プレイ',
@@ -530,7 +578,8 @@
       difficultyLabel: '난이도',
       settingsBtn: '설정',
       settingsTitle: '게임 설정',
-      settingsSubtitle: '언어, 국가 및 게임 효과를 설정하세요.',
+      settingsSubtitle: '닉네임, 언어, 국가 및 게임 효과를 설정하세요.',
+      nicknameLabel: '파일럿 닉네임',
       languageLabel: '언어',
       countryLabel: '국가 선택',
       soundEffectsLabel: '효과음',
@@ -538,6 +587,10 @@
       enabledLabel: '켜짐',
       disabledLabel: '꺼짐',
       closeSettingsBtn: '완료',
+      leaderboardTitle: '온라인 랭킹',
+      leaderboardBtn: '온라인 랭킹',
+      nationalTab: (countryLabel) => `국내 (${countryLabel})`,
+      internationalTab: '글로벌',
       modeRecordBtn: '기록 모드',
       modeChallengeBtn: '도전 모드',
       playBtn: '플레이',
@@ -553,7 +606,8 @@
       difficultyLabel: 'Сложность',
       settingsBtn: 'Настройки',
       settingsTitle: 'Настройки игры',
-      settingsSubtitle: 'Выберите язык, страну и эффекты.',
+      settingsSubtitle: 'Выберите никнейм, язык, страну и эффекты.',
+      nicknameLabel: 'Никнейм пилота',
       languageLabel: 'Язык',
       countryLabel: 'Страна',
       soundEffectsLabel: 'Звуковые эффекты',
@@ -561,6 +615,10 @@
       enabledLabel: 'Вкл.',
       disabledLabel: 'Выкл.',
       closeSettingsBtn: 'Готово',
+      leaderboardTitle: 'Онлайн-рейтинг',
+      leaderboardBtn: 'Онлайн-рейтинг',
+      nationalTab: (countryLabel) => `Национальный (${countryLabel})`,
+      internationalTab: 'Международный',
       modeRecordBtn: 'Режим рекорда',
       modeChallengeBtn: 'Испытания',
       playBtn: 'Играть',
@@ -576,7 +634,8 @@
       difficultyLabel: '难度选择',
       settingsBtn: '游戏设置',
       settingsTitle: '游戏设置',
-      settingsSubtitle: '自定义语言、国家与画面音效。',
+      settingsSubtitle: '自定义昵称、语言、国家与画面音效。',
+      nicknameLabel: '玩家昵称',
       languageLabel: '语言',
       countryLabel: '所在国家/地区',
       soundEffectsLabel: '音效',
@@ -584,6 +643,10 @@
       enabledLabel: '开启',
       disabledLabel: '关闭',
       closeSettingsBtn: '完成',
+      leaderboardTitle: '在线排行榜',
+      leaderboardBtn: '在线排行榜',
+      nationalTab: (countryLabel) => `本国榜 (${countryLabel})`,
+      internationalTab: '国际榜',
       modeRecordBtn: '纪录模式',
       modeChallengeBtn: '无尽挑战',
       playBtn: '开始游戏',
@@ -807,7 +870,6 @@
     { code: 'VN', flag: '🇻🇳', pt: 'Vietnã', en: 'Vietnam', es: 'Vietnam' },
     { code: 'ZM', flag: '🇿🇲', pt: 'Zâmbia', en: 'Zambia', es: 'Zambia' },
     { code: 'ZW', flag: '🇿🇼', pt: 'Zimbábue', en: 'Zimbabwe', es: 'Zimbabue' },
-    // Territórios e regiões adicionais
     { code: 'HK', flag: '🇭🇰', pt: 'Hong Kong', en: 'Hong Kong', es: 'Hong Kong' },
     { code: 'MO', flag: '🇲🇴', pt: 'Macau', en: 'Macao', es: 'Macao' },
     { code: 'TW', flag: '🇹🇼', pt: 'Taiwan', en: 'Taiwan', es: 'Taiwán' },
@@ -975,6 +1037,7 @@
   let difficultyKey = 'normal';
   let languageKey = 'pt';
   let countryCode = 'BR';
+  let pilotNickname = 'AstroBR';
   let screenShakeEnabled = true;
   let unlockedChallengeLevel = 1;
   let currentChallengeLevel = 1;
@@ -1040,15 +1103,18 @@
   let crystalSpawnTimer = 0;
   const bgStars = [];
 
-  // Controles de dificuldade, botão ⚙️ no canto superior direito e modal de configurações
+  // Controles de dificuldade, botão ⚙️ no canto superior direito, modal de configurações e ranking online
   let difficultyTitleEl = null;
   let difficultyHintEl = null;
   const difficultyButtons = {};
 
   let topRightGearBtn = null;
+  let menuLeaderboardBtn = null;
   let settingsModalEl = null;
   let settingsTitleEl = null;
   let settingsSubtitleEl = null;
+  let settingsNicknameLabelEl = null;
+  let settingsNicknameInputEl = null;
   let settingsLangLabelEl = null;
   let settingsLangSelectEl = null;
   let settingsCountryLabelEl = null;
@@ -1058,6 +1124,170 @@
   let settingsShakeLabelEl = null;
   let settingsShakeToggleBtn = null;
   let settingsCloseBtn = null;
+
+  let leaderboardModalEl = null;
+  let leaderboardTitleEl = null;
+  let leaderboardNationalTabEl = null;
+  let leaderboardInternationalTabEl = null;
+  let leaderboardListEl = null;
+  let leaderboardCloseBtn = null;
+  let activeLeaderboardScope = 'international'; // 'national' | 'international'
+
+  // =========================================================================
+  // 4B. SERVIÇO DE RANKING ONLINE (SOMENTE QUEM JOGOU + APENAS RECORDE)
+  // =========================================================================
+  class OnlineLeaderboardService {
+    constructor(apiUrl) {
+      this.apiUrl = (apiUrl || '').trim();
+      this.storageKey = 'neon_pulse_online_leaderboard_v2';
+      this.entries = this.loadLocalEntries();
+    }
+
+    loadLocalEntries() {
+      try {
+        const raw = localStorage.getItem(this.storageKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return this.normalizeEntries(parsed);
+          }
+        }
+      } catch (_) {}
+      return [];
+    }
+
+    saveLocalEntries() {
+      try {
+        localStorage.setItem(this.storageKey, JSON.stringify(this.entries.slice(0, 200)));
+      } catch (_) {}
+    }
+
+    normalizeEntries(list) {
+      const byPlayer = new Map();
+
+      (Array.isArray(list) ? list : []).forEach((item) => {
+        if (!item || item.played !== true) return;
+        const recordScore = Math.floor(Number(item.score));
+        if (!Number.isFinite(recordScore) || recordScore <= 0) return;
+
+        const cleanName = String(item.name || '').trim().slice(0, 18);
+        if (!cleanName) return;
+
+        const cleanCountry = COUNTRY_MAP[item.country] ? item.country : 'OTHER';
+        const key = `${cleanCountry}::${cleanName.toLowerCase()}`;
+        const prev = byPlayer.get(key);
+
+        if (!prev || recordScore > prev.score) {
+          byPlayer.set(key, {
+            id: String(item.id || key),
+            name: cleanName,
+            country: cleanCountry,
+            score: recordScore,
+            played: true
+          });
+        }
+      });
+
+      return Array.from(byPlayer.values()).sort((a, b) => b.score - a.score);
+    }
+
+    async fetchRemoteEntries() {
+      if (!this.apiUrl) return null;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 3500);
+      try {
+        const res = await fetch(this.apiUrl, { method: 'GET', signal: controller.signal });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : Array.isArray(data.entries) ? data.entries : null;
+        if (!list) return null;
+        this.entries = this.normalizeEntries([...this.entries, ...list]);
+        this.saveLocalEntries();
+        return this.entries;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    async submitPlayerRecord({ name, country, score: rawScore }) {
+      const cleanScore = Math.max(0, Math.floor(Number(rawScore) || 0));
+      if (cleanScore <= 0) return false;
+
+      const cleanName = (String(name || '').trim() || 'Pilot').slice(0, 18);
+      const cleanCountry = COUNTRY_MAP[country] ? country : 'OTHER';
+      const key = `${cleanCountry}::${cleanName.toLowerCase()}`;
+
+      const existing = this.entries.find(
+        (item) => item.played === true && `${item.country}::${item.name.toLowerCase()}` === key
+      );
+
+      const nextRecord = existing
+        ? {
+            ...existing,
+            name: cleanName,
+            country: cleanCountry,
+            score: Math.max(existing.score, cleanScore),
+            played: true
+          }
+        : {
+            id: key,
+            name: cleanName,
+            country: cleanCountry,
+            score: cleanScore,
+            played: true
+          };
+
+      this.entries = this.normalizeEntries([...this.entries, nextRecord]);
+      this.saveLocalEntries();
+
+      if (this.apiUrl) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 3500);
+        try {
+          await fetch(this.apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: nextRecord.name,
+              country: nextRecord.country,
+              score: nextRecord.score,
+              played: true
+            }),
+            signal: controller.signal
+          });
+        } catch (_) {
+          // Mantém registro local mesmo sem conexão com o servidor remoto
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      return true;
+    }
+
+    getNationalRanking(targetCountry = 'BR', limit = 20) {
+      return this.normalizeEntries(this.entries)
+        .filter((item) => item.played === true && item.country === targetCountry && item.score > 0)
+        .slice(0, limit);
+    }
+
+    getInternationalRanking(limit = 20) {
+      return this.normalizeEntries(this.entries)
+        .filter((item) => item.played === true && item.score > 0)
+        .slice(0, limit);
+    }
+
+    getRanking(scope = 'international', targetCountry = 'BR', limit = 20) {
+      if (scope === 'national') {
+        return this.getNationalRanking(targetCountry, limit);
+      }
+      return this.getInternationalRanking(limit);
+    }
+  }
+
+  const onlineLeaderboard = new OnlineLeaderboardService(LEADERBOARD_API_URL);
 
   function createMeteorShape() {
     const vertices = [];
@@ -1178,11 +1408,30 @@
     } catch (_) {}
 
     try {
+      const savedNick = localStorage.getItem('neon_pulse_nickname_v1');
+      if (savedNick && savedNick.trim()) {
+        pilotNickname = savedNick.trim().slice(0, 18);
+      } else {
+        pilotNickname = `Pilot_${countryCode}`;
+      }
+    } catch (_) {
+      pilotNickname = `Pilot_${countryCode}`;
+    }
+
+    try {
       const savedShake = localStorage.getItem('neon_pulse_shake_v1');
       if (savedShake !== null) {
         screenShakeEnabled = savedShake === 'true';
       }
     } catch (_) {}
+
+    if (bestScore > 0) {
+      onlineLeaderboard.submitPlayerRecord({
+        name: pilotNickname,
+        country: countryCode,
+        score: bestScore
+      });
+    }
 
     currentChallengeLevel = unlockedChallengeLevel;
     bestEl.textContent = String(bestScore);
@@ -1218,6 +1467,12 @@
     } catch (_) {}
   }
 
+  function saveNickname(nick) {
+    try {
+      localStorage.setItem('neon_pulse_nickname_v1', nick);
+    } catch (_) {}
+  }
+
   function saveScreenShake(enabled) {
     try {
       localStorage.setItem('neon_pulse_shake_v1', String(enabled));
@@ -1246,6 +1501,19 @@
     selectEl.style.outline = 'none';
   }
 
+  function styleInputElement(inputEl) {
+    inputEl.style.width = '100%';
+    inputEl.style.padding = '10px 12px';
+    inputEl.style.borderRadius = '11px';
+    inputEl.style.border = '1px solid rgba(44, 245, 255, 0.35)';
+    inputEl.style.background = '#0c1529';
+    inputEl.style.color = '#eef6ff';
+    inputEl.style.fontSize = '13.5px';
+    inputEl.style.fontWeight = '600';
+    inputEl.style.outline = 'none';
+    inputEl.style.boxSizing = 'border-box';
+  }
+
   function openSettingsModal() {
     sound.ensureContext();
     sound.playClick();
@@ -1257,10 +1525,231 @@
 
   function closeSettingsModal() {
     sound.playClick();
+    if (settingsNicknameInputEl) {
+      const val = settingsNicknameInputEl.value.trim().slice(0, 18);
+      pilotNickname = val || `Pilot_${countryCode}`;
+      saveNickname(pilotNickname);
+      if (bestScore > 0) {
+        onlineLeaderboard.submitPlayerRecord({
+          name: pilotNickname,
+          country: countryCode,
+          score: bestScore
+        });
+      }
+    }
     if (settingsModalEl) {
       settingsModalEl.style.display = 'none';
       settingsModalEl.setAttribute('aria-hidden', 'true');
     }
+    renderLeaderboardList();
+  }
+
+  async function openLeaderboardModal(scope = activeLeaderboardScope) {
+    sound.ensureContext();
+    sound.playClick();
+    activeLeaderboardScope = scope === 'national' ? 'national' : 'international';
+    if (!leaderboardModalEl) buildLeaderboardModal();
+    syncLocalizationAndSettingsUI();
+    renderLeaderboardList();
+    leaderboardModalEl.style.display = 'flex';
+    leaderboardModalEl.setAttribute('aria-hidden', 'false');
+
+    await onlineLeaderboard.fetchRemoteEntries();
+    renderLeaderboardList();
+  }
+
+  function closeLeaderboardModal() {
+    sound.playClick();
+    if (leaderboardModalEl) {
+      leaderboardModalEl.style.display = 'none';
+      leaderboardModalEl.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function renderLeaderboardList() {
+    if (!leaderboardListEl) return;
+    const lang = getLang();
+    const rows = onlineLeaderboard.getRanking(activeLeaderboardScope, countryCode, 20);
+
+    leaderboardNationalTabEl.style.background = activeLeaderboardScope === 'national'
+      ? 'linear-gradient(135deg, rgba(44, 245, 255, 0.28), rgba(56, 255, 156, 0.2))'
+      : 'rgba(12, 21, 41, 0.8)';
+    leaderboardNationalTabEl.style.borderColor = activeLeaderboardScope === 'national'
+      ? '#2cf5ff'
+      : 'rgba(156, 250, 255, 0.2)';
+    leaderboardNationalTabEl.style.color = activeLeaderboardScope === 'national' ? '#ffffff' : '#b7cbe8';
+
+    leaderboardInternationalTabEl.style.background = activeLeaderboardScope === 'international'
+      ? 'linear-gradient(135deg, rgba(44, 245, 255, 0.28), rgba(56, 255, 156, 0.2))'
+      : 'rgba(12, 21, 41, 0.8)';
+    leaderboardInternationalTabEl.style.borderColor = activeLeaderboardScope === 'international'
+      ? '#2cf5ff'
+      : 'rgba(156, 250, 255, 0.2)';
+    leaderboardInternationalTabEl.style.color = activeLeaderboardScope === 'international' ? '#ffffff' : '#b7cbe8';
+
+    leaderboardListEl.innerHTML = '';
+    if (!rows.length) {
+      const empty = document.createElement('div');
+      empty.style.padding = '22px 12px';
+      empty.style.textAlign = 'center';
+      empty.style.fontSize = '13px';
+      empty.style.color = '#9fb4d8';
+      empty.textContent = lang.rankingEmpty;
+      leaderboardListEl.appendChild(empty);
+      return;
+    }
+
+    rows.forEach((item, index) => {
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.alignItems = 'center';
+      row.style.justifyContent = 'space-between';
+      row.style.gap = '10px';
+      row.style.padding = '9px 11px';
+      row.style.borderRadius = '11px';
+      row.style.background = 'rgba(8, 14, 28, 0.72)';
+      row.style.border = '1px solid rgba(156, 250, 255, 0.1)';
+
+      const left = document.createElement('div');
+      left.style.display = 'flex';
+      left.style.alignItems = 'center';
+      left.style.gap = '9px';
+      left.style.minWidth = '0';
+
+      const rankBadge = document.createElement('span');
+      rankBadge.style.width = '24px';
+      rankBadge.style.fontWeight = '800';
+      rankBadge.style.fontSize = '13px';
+      rankBadge.style.color = index === 0 ? '#ffbe2e' : index === 1 ? '#e2ecff' : index === 2 ? '#ff9d66' : '#8ea6cf';
+      rankBadge.textContent = `#${index + 1}`;
+
+      const cEntry = COUNTRY_MAP[item.country] || COUNTRY_MAP.OTHER;
+      const flagSpan = document.createElement('span');
+      flagSpan.style.fontSize = '15px';
+      flagSpan.textContent = cEntry.flag;
+
+      const nameSpan = document.createElement('span');
+      nameSpan.style.fontWeight = '700';
+      nameSpan.style.fontSize = '13px';
+      nameSpan.style.color = '#eef6ff';
+      nameSpan.style.overflow = 'hidden';
+      nameSpan.style.textOverflow = 'ellipsis';
+      nameSpan.style.whiteSpace = 'nowrap';
+      nameSpan.textContent = item.name;
+
+      left.appendChild(rankBadge);
+      left.appendChild(flagSpan);
+      left.appendChild(nameSpan);
+
+      const scoreSpan = document.createElement('span');
+      scoreSpan.style.fontWeight = '800';
+      scoreSpan.style.fontSize = '13.5px';
+      scoreSpan.style.color = '#38ff9c';
+      scoreSpan.style.flexShrink = '0';
+      scoreSpan.textContent = String(item.score);
+
+      row.appendChild(left);
+      row.appendChild(scoreSpan);
+      leaderboardListEl.appendChild(row);
+    });
+  }
+
+  function buildLeaderboardModal() {
+    if (document.getElementById('game-leaderboard-modal')) return;
+
+    const modal = document.createElement('div');
+    modal.id = 'game-leaderboard-modal';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.style.position = 'fixed';
+    modal.style.inset = '0';
+    modal.style.zIndex = '9998';
+    modal.style.display = 'none';
+    modal.style.alignItems = 'center';
+    modal.style.justifyContent = 'center';
+    modal.style.padding = '18px';
+    modal.style.background = 'rgba(4, 7, 16, 0.84)';
+    modal.style.backdropFilter = 'blur(10px)';
+
+    const card = document.createElement('div');
+    card.style.width = '100%';
+    card.style.maxWidth = '420px';
+    card.style.background = 'linear-gradient(180deg, rgba(16, 26, 52, 0.98), rgba(10, 16, 34, 0.98))';
+    card.style.border = '1px solid rgba(44, 245, 255, 0.32)';
+    card.style.borderRadius = '20px';
+    card.style.padding = '20px';
+    card.style.boxShadow = '0 20px 55px rgba(0, 0, 0, 0.65), 0 0 28px rgba(44, 245, 255, 0.14)';
+    card.style.color = '#eef6ff';
+    card.style.textAlign = 'left';
+
+    leaderboardTitleEl = document.createElement('h2');
+    leaderboardTitleEl.style.margin = '0 0 12px';
+    leaderboardTitleEl.style.fontSize = '19px';
+    leaderboardTitleEl.style.fontWeight = '800';
+    leaderboardTitleEl.style.color = '#ffffff';
+
+    const tabsRow = document.createElement('div');
+    tabsRow.style.display = 'grid';
+    tabsRow.style.gridTemplateColumns = '1fr 1fr';
+    tabsRow.style.gap = '8px';
+    tabsRow.style.marginBottom = '12px';
+
+    leaderboardNationalTabEl = document.createElement('button');
+    leaderboardNationalTabEl.type = 'button';
+    leaderboardNationalTabEl.style.padding = '8px 10px';
+    leaderboardNationalTabEl.style.borderRadius = '11px';
+    leaderboardNationalTabEl.style.border = '1px solid rgba(156, 250, 255, 0.2)';
+    leaderboardNationalTabEl.style.fontSize = '12px';
+    leaderboardNationalTabEl.style.fontWeight = '700';
+    leaderboardNationalTabEl.style.cursor = 'pointer';
+    leaderboardNationalTabEl.style.overflow = 'hidden';
+    leaderboardNationalTabEl.style.textOverflow = 'ellipsis';
+    leaderboardNationalTabEl.style.whiteSpace = 'nowrap';
+    leaderboardNationalTabEl.addEventListener('click', () => openLeaderboardModal('national'));
+
+    leaderboardInternationalTabEl = document.createElement('button');
+    leaderboardInternationalTabEl.type = 'button';
+    leaderboardInternationalTabEl.style.padding = '8px 10px';
+    leaderboardInternationalTabEl.style.borderRadius = '11px';
+    leaderboardInternationalTabEl.style.border = '1px solid rgba(156, 250, 255, 0.2)';
+    leaderboardInternationalTabEl.style.fontSize = '12px';
+    leaderboardInternationalTabEl.style.fontWeight = '700';
+    leaderboardInternationalTabEl.style.cursor = 'pointer';
+    leaderboardInternationalTabEl.addEventListener('click', () => openLeaderboardModal('international'));
+
+    tabsRow.appendChild(leaderboardNationalTabEl);
+    tabsRow.appendChild(leaderboardInternationalTabEl);
+
+    leaderboardListEl = document.createElement('div');
+    leaderboardListEl.style.display = 'grid';
+    leaderboardListEl.style.gap = '7px';
+    leaderboardListEl.style.maxHeight = '300px';
+    leaderboardListEl.style.overflowY = 'auto';
+    leaderboardListEl.style.marginBottom = '14px';
+
+    leaderboardCloseBtn = document.createElement('button');
+    leaderboardCloseBtn.type = 'button';
+    leaderboardCloseBtn.style.width = '100%';
+    leaderboardCloseBtn.style.padding = '11px 16px';
+    leaderboardCloseBtn.style.borderRadius = '12px';
+    leaderboardCloseBtn.style.border = 'none';
+    leaderboardCloseBtn.style.background = 'linear-gradient(135deg, #2cf5ff, #38ff9c)';
+    leaderboardCloseBtn.style.color = '#061021';
+    leaderboardCloseBtn.style.fontSize = '13.5px';
+    leaderboardCloseBtn.style.fontWeight = '800';
+    leaderboardCloseBtn.style.cursor = 'pointer';
+    leaderboardCloseBtn.addEventListener('click', closeLeaderboardModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeLeaderboardModal();
+    });
+
+    card.appendChild(leaderboardTitleEl);
+    card.appendChild(tabsRow);
+    card.appendChild(leaderboardListEl);
+    card.appendChild(leaderboardCloseBtn);
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+    leaderboardModalEl = modal;
   }
 
   function buildTopRightSettingsButton() {
@@ -1346,13 +1835,39 @@
     settingsTitleEl.style.color = '#ffffff';
 
     settingsSubtitleEl = document.createElement('p');
-    settingsSubtitleEl.style.margin = '0 0 16px';
+    settingsSubtitleEl.style.margin = '0 0 14px';
     settingsSubtitleEl.style.fontSize = '13px';
     settingsSubtitleEl.style.color = '#9fb4d8';
 
+    // Apelido
+    const nickGroup = document.createElement('div');
+    nickGroup.style.marginBottom = '12px';
+    settingsNicknameLabelEl = document.createElement('div');
+    styleSectionLabel(settingsNicknameLabelEl);
+
+    settingsNicknameInputEl = document.createElement('input');
+    settingsNicknameInputEl.type = 'text';
+    settingsNicknameInputEl.maxLength = 18;
+    styleInputElement(settingsNicknameInputEl);
+    settingsNicknameInputEl.addEventListener('change', (e) => {
+      const val = e.target.value.trim().slice(0, 18);
+      pilotNickname = val || `Pilot_${countryCode}`;
+      saveNickname(pilotNickname);
+      if (bestScore > 0) {
+        onlineLeaderboard.submitPlayerRecord({
+          name: pilotNickname,
+          country: countryCode,
+          score: bestScore
+        });
+      }
+      renderLeaderboardList();
+    });
+    nickGroup.appendChild(settingsNicknameLabelEl);
+    nickGroup.appendChild(settingsNicknameInputEl);
+
     // Idioma
     const langGroup = document.createElement('div');
-    langGroup.style.marginBottom = '14px';
+    langGroup.style.marginBottom = '12px';
     settingsLangLabelEl = document.createElement('div');
     styleSectionLabel(settingsLangLabelEl);
 
@@ -1372,7 +1887,7 @@
 
     // País (catálogo completo)
     const countryGroup = document.createElement('div');
-    countryGroup.style.marginBottom = '16px';
+    countryGroup.style.marginBottom = '14px';
     settingsCountryLabelEl = document.createElement('div');
     styleSectionLabel(settingsCountryLabelEl);
 
@@ -1394,7 +1909,7 @@
     const togglesBox = document.createElement('div');
     togglesBox.style.display = 'grid';
     togglesBox.style.gap = '10px';
-    togglesBox.style.marginBottom = '18px';
+    togglesBox.style.marginBottom = '16px';
     togglesBox.style.padding = '12px';
     togglesBox.style.borderRadius = '12px';
     togglesBox.style.background = 'rgba(8, 14, 28, 0.72)';
@@ -1470,6 +1985,7 @@
 
     card.appendChild(settingsTitleEl);
     card.appendChild(settingsSubtitleEl);
+    card.appendChild(nickGroup);
     card.appendChild(langGroup);
     card.appendChild(countryGroup);
     card.appendChild(togglesBox);
@@ -1520,9 +2036,24 @@
     difficultyHintEl.style.marginTop = '6px';
     difficultyHintEl.style.minHeight = '16px';
 
+    menuLeaderboardBtn = document.createElement('button');
+    menuLeaderboardBtn.type = 'button';
+    menuLeaderboardBtn.style.width = '100%';
+    menuLeaderboardBtn.style.marginTop = '8px';
+    menuLeaderboardBtn.style.padding = '9px 12px';
+    menuLeaderboardBtn.style.borderRadius = '11px';
+    menuLeaderboardBtn.style.border = '1px solid rgba(44, 245, 255, 0.34)';
+    menuLeaderboardBtn.style.background = 'rgba(12, 22, 44, 0.85)';
+    menuLeaderboardBtn.style.color = '#9cfaff';
+    menuLeaderboardBtn.style.fontSize = '12.5px';
+    menuLeaderboardBtn.style.fontWeight = '700';
+    menuLeaderboardBtn.style.cursor = 'pointer';
+    menuLeaderboardBtn.addEventListener('click', () => openLeaderboardModal(activeLeaderboardScope));
+
     container.appendChild(difficultyTitleEl);
     container.appendChild(diffRow);
     container.appendChild(difficultyHintEl);
+    container.appendChild(menuLeaderboardBtn);
 
     if (modeDescriptionEl && modeDescriptionEl.nextSibling) {
       anchor.insertBefore(container, modeDescriptionEl.nextSibling);
@@ -1547,6 +2078,10 @@
     if (topRightGearBtn) {
       topRightGearBtn.title = lang.settingsBtn;
       topRightGearBtn.setAttribute('aria-label', lang.settingsBtn);
+    }
+
+    if (menuLeaderboardBtn) {
+      menuLeaderboardBtn.textContent = `🏆 ${lang.leaderboardBtn}`;
     }
 
     if (modeRecordBtn) modeRecordBtn.textContent = lang.modeRecordBtn;
@@ -1581,6 +2116,9 @@
     if (settingsModalEl) {
       settingsTitleEl.textContent = lang.settingsTitle;
       settingsSubtitleEl.textContent = lang.settingsSubtitle;
+      settingsNicknameLabelEl.textContent = lang.nicknameLabel;
+      settingsNicknameInputEl.placeholder = lang.nicknamePlaceholder;
+      settingsNicknameInputEl.value = pilotNickname;
       settingsLangLabelEl.textContent = lang.languageLabel;
       settingsCountryLabelEl.textContent = lang.countryLabel;
       settingsSoundLabelEl.textContent = lang.soundEffectsLabel;
@@ -1596,6 +2134,14 @@
 
       applyToggleBtnStyle(settingsSoundToggleBtn, !sound.muted);
       applyToggleBtnStyle(settingsShakeToggleBtn, screenShakeEnabled);
+    }
+
+    if (leaderboardModalEl) {
+      leaderboardTitleEl.textContent = `🏆 ${lang.leaderboardTitle}`;
+      leaderboardNationalTabEl.textContent = lang.nationalTab(getCountryLabel(countryCode));
+      leaderboardInternationalTabEl.textContent = lang.internationalTab;
+      leaderboardCloseBtn.textContent = lang.closeSettingsBtn;
+      renderLeaderboardList();
     }
 
     renderSoundButton();
@@ -1626,6 +2172,13 @@
     sound.playClick();
     countryCode = code;
     saveCountry(code);
+    if (bestScore > 0) {
+      onlineLeaderboard.submitPlayerRecord({
+        name: pilotNickname,
+        country: countryCode,
+        score: bestScore
+      });
+    }
     syncLocalizationAndSettingsUI();
   }
 
@@ -1909,6 +2462,16 @@
       bestScore = finalPts;
       saveBestScore(bestScore);
       isNewRecord = true;
+    }
+
+    const playerRecordToSync = gameMode === 'record' ? bestScore : Math.max(bestScore, finalPts);
+    if (playerRecordToSync > 0) {
+      onlineLeaderboard.submitPlayerRecord({
+        name: pilotNickname || `Pilot_${countryCode}`,
+        country: countryCode,
+        score: playerRecordToSync
+      });
+      renderLeaderboardList();
     }
 
     endBadgeEl.textContent = lang.shipDestroyedBadge;
@@ -2584,6 +3147,10 @@
         closeSettingsModal();
         return;
       }
+      if (leaderboardModalEl && leaderboardModalEl.style.display === 'flex') {
+        closeLeaderboardModal();
+        return;
+      }
       if (gameState === 'playing') pauseGame();
       else if (gameState === 'paused') resumeGame();
     }
@@ -2639,10 +3206,12 @@
   buildTopRightSettingsButton();
   buildMenuControls();
   buildSettingsModal();
+  buildLeaderboardModal();
   renderSoundButton();
   resizeCanvas();
   resetRunState();
   syncModeMenuUI();
   syncOverlays();
+  onlineLeaderboard.fetchRemoteEntries().then(() => renderLeaderboardList());
   requestAnimationFrame(gameLoop);
 })();
