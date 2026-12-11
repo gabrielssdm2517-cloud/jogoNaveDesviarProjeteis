@@ -90,6 +90,10 @@
       this.playTone('triangle', 520, 780, 0.06, 0.08);
     }
 
+    playCoin() {
+      this.playTone('sine', 880, 1320, 0.09, 0.1);
+    }
+
     playCrystal(comboStep = 0) {
       const baseFreq = 640 + Math.min(comboStep, 8) * 45;
       this.playTone('sine', baseFreq, baseFreq * 1.45, 0.12, 0.11);
@@ -167,7 +171,7 @@
   }
 
   // =========================================================================
-  // 3. IDIOMAS, CATÁLOGO COMPLETO DE PAÍSES, DIFICULDADE E TRILHA INFINITA
+  // 3. IDIOMAS, CATÁLOGO COMPLETO DE PAÍSES, DIFICULDADE, LOJA E TRILHA
   // =========================================================================
   const PT_BASE_LOCALE = {
     code: 'pt',
@@ -187,10 +191,18 @@
     closeSettingsBtn: 'Concluir',
     leaderboardTitle: 'Ranking Online',
     leaderboardBtn: 'Ranking Online',
+    shopBtn: 'Loja de Melhorias',
+    shopTitle: 'Loja Espacial',
+    shopSubtitle: 'Use suas moedas para melhorar a nave e desbloquear visuais.',
+    buyBtn: 'Comprar',
+    equipBtn: 'Equipar',
+    equippedBtn: 'Equipado',
+    maxLevelBtn: 'Máximo',
+    insufficientCoinsLabel: 'Moedas insuficientes',
+    coinsLabel: 'Moedas',
     nationalTab: (countryLabel) => `Nacional (${countryLabel})`,
     internationalTab: 'Internacional',
     rankingEmpty: 'Nenhum jogador registrado neste ranking ainda.',
-    rankingUpdatedTag: 'Enviado ao ranking!',
     modeRecordBtn: 'Modo Recorde',
     modeChallengeBtn: 'Modo Desafios',
     playBtn: 'Jogar',
@@ -199,7 +211,7 @@
     resumeBtn: 'Continuar',
     restartBtn: 'Reiniciar',
     menuBtn: 'Menu Principal',
-    recordDesc: 'Modo Recorde: pilote sua nave, sobreviva o máximo que puder e bata sua maior pontuação.',
+    recordDesc: 'Modo Recorde: pilote sua nave, colete moedas, sobreviva e bata seu maior recorde.',
     challengeDesc: (lvl, tier, nextLvl) =>
       `Trilha Infinita: você está no Nível ${lvl} (Patamar ${tier}). A dificuldade sobe a partir do Nível ${nextLvl}!`,
     menuLevelTitle: (lvl, name, tier) => `Nível ${lvl}: ${name} • Patamar ${tier}`,
@@ -234,6 +246,24 @@
     currentLevelLabel: 'Nível Atual',
     retryBtn: 'Jogar Novamente',
     retryChallengeBtn: (lvl) => `Tentar Nível ${lvl} Novamente`,
+    shopItems: {
+      capacitor: {
+        name: 'Capacitor Inicial',
+        desc: '+15% de carga inicial no Pulso por nível'
+      },
+      dynamo: {
+        name: 'Dínamo de Cristais',
+        desc: '+20% de carga extra ao coletar cristais verdes'
+      },
+      magnet: {
+        name: 'Ímã Orbital',
+        desc: 'Atrai moedas e cristais próximos com maior alcance'
+      },
+      goldCore: {
+        name: 'Núcleo Solar Dourado',
+        desc: 'Visual exclusivo dourado e ciano para a sua nave'
+      }
+    },
     difficulties: {
       easy: { label: 'Fácil', summary: 'Obstáculos mais lentos e intervalos maiores para aquecer.' },
       normal: { label: 'Normal', summary: 'Ritmo equilibrado com pressão crescente.' },
@@ -265,6 +295,10 @@
     return {
       ...PT_BASE_LOCALE,
       ...overrides,
+      shopItems: {
+        ...PT_BASE_LOCALE.shopItems,
+        ...(overrides.shopItems || {})
+      },
       difficulties: {
         ...PT_BASE_LOCALE.difficulties,
         ...(overrides.difficulties || {})
@@ -296,10 +330,18 @@
       closeSettingsBtn: 'Done',
       leaderboardTitle: 'Online Leaderboard',
       leaderboardBtn: 'Online Leaderboard',
+      shopBtn: 'Upgrade Shop',
+      shopTitle: 'Space Shop',
+      shopSubtitle: 'Spend your coins to upgrade your ship and unlock skins.',
+      buyBtn: 'Buy',
+      equipBtn: 'Equip',
+      equippedBtn: 'Equipped',
+      maxLevelBtn: 'Max',
+      insufficientCoinsLabel: 'Not enough coins',
+      coinsLabel: 'Coins',
       nationalTab: (countryLabel) => `National (${countryLabel})`,
       internationalTab: 'International',
       rankingEmpty: 'No players recorded in this leaderboard yet.',
-      rankingUpdatedTag: 'Posted to leaderboard!',
       modeRecordBtn: 'Record Mode',
       modeChallengeBtn: 'Challenge Mode',
       playBtn: 'Play',
@@ -308,7 +350,7 @@
       resumeBtn: 'Resume',
       restartBtn: 'Restart',
       menuBtn: 'Main Menu',
-      recordDesc: 'Record Mode: pilot your ship, survive as long as possible, and beat your high score.',
+      recordDesc: 'Record Mode: pilot your ship, collect coins, survive, and beat your high score.',
       challengeDesc: (lvl, tier, nextLvl) =>
         `Endless Trail: you are at Level ${lvl} (Tier ${tier}). Difficulty increases starting at Level ${nextLvl}!`,
       menuLevelTitle: (lvl, name, tier) => `Level ${lvl}: ${name} • Tier ${tier}`,
@@ -343,6 +385,24 @@
       currentLevelLabel: 'Current Level',
       retryBtn: 'Play Again',
       retryChallengeBtn: (lvl) => `Retry Level ${lvl}`,
+      shopItems: {
+        capacitor: {
+          name: 'Starter Capacitor',
+          desc: '+15% starting Pulse charge per level'
+        },
+        dynamo: {
+          name: 'Crystal Dynamo',
+          desc: '+20% extra charge when collecting green crystals'
+        },
+        magnet: {
+          name: 'Orbital Magnet',
+          desc: 'Pulls nearby coins and crystals from farther away'
+        },
+        goldCore: {
+          name: 'Golden Solar Core',
+          desc: 'Exclusive gold and cyan ship appearance'
+        }
+      },
       difficulties: {
         easy: { label: 'Easy', summary: 'Slower hazards and wider intervals to warm up.' },
         normal: { label: 'Normal', summary: 'Balanced pace with rising pressure.' },
@@ -387,10 +447,18 @@
       closeSettingsBtn: 'Listo',
       leaderboardTitle: 'Ranking Online',
       leaderboardBtn: 'Ranking Online',
+      shopBtn: 'Tienda de Mejoras',
+      shopTitle: 'Tienda Espacial',
+      shopSubtitle: 'Usa tus monedas para mejorar la nave y desbloquear aspectos.',
+      buyBtn: 'Comprar',
+      equipBtn: 'Equipar',
+      equippedBtn: 'Equipado',
+      maxLevelBtn: 'Máximo',
+      insufficientCoinsLabel: 'Monedas insuficientes',
+      coinsLabel: 'Monedas',
       nationalTab: (countryLabel) => `Nacional (${countryLabel})`,
       internationalTab: 'Internacional',
       rankingEmpty: 'Aún no hay jugadores en este ranking.',
-      rankingUpdatedTag: '¡Enviado al ranking!',
       modeRecordBtn: 'Modo Récord',
       modeChallengeBtn: 'Modo Desafíos',
       playBtn: 'Jugar',
@@ -399,7 +467,7 @@
       resumeBtn: 'Continuar',
       restartBtn: 'Reiniciar',
       menuBtn: 'Menú Principal',
-      recordDesc: 'Modo Récord: pilota tu nave, sobrevive lo máximo posible y supera tu mejor puntuación.',
+      recordDesc: 'Modo Récord: pilota tu nave, recoge monedas, sobrevive y supera tu mejor puntuación.',
       challengeDesc: (lvl, tier, nextLvl) =>
         `Ruta Infinita: estás en el Nivel ${lvl} (Sector ${tier}). ¡La dificultad sube desde el Nivel ${nextLvl}!`,
       menuLevelTitle: (lvl, name, tier) => `Nivel ${lvl}: ${name} • Sector ${tier}`,
@@ -434,6 +502,24 @@
       currentLevelLabel: 'Nivel Actual',
       retryBtn: 'Jugar de Nuevo',
       retryChallengeBtn: (lvl) => `Reintentar Nivel ${lvl}`,
+      shopItems: {
+        capacitor: {
+          name: 'Capacitor Inicial',
+          desc: '+15% de carga inicial en el Pulso por nivel'
+        },
+        dynamo: {
+          name: 'Dínamo de Cristales',
+          desc: '+20% de carga extra al recoger cristales verdes'
+        },
+        magnet: {
+          name: 'Imán Orbital',
+          desc: 'Atrae monedas y cristales cercanos a mayor distancia'
+        },
+        goldCore: {
+          name: 'Núcleo Solar Dorado',
+          desc: 'Aspecto exclusivo dorado y cian para tu nave'
+        }
+      },
       difficulties: {
         easy: { label: 'Fácil', summary: 'Obstáculos más lentos y mayores intervalos para calentar.' },
         normal: { label: 'Normal', summary: 'Ritmo equilibrado con presión creciente.' },
@@ -463,198 +549,72 @@
     fr: makeLocalizedLocale({
       code: 'fr',
       nativeName: '🇫🇷 Français',
-      difficultyLabel: 'Difficulté',
-      settingsBtn: 'Paramètres',
-      settingsTitle: 'Paramètres du Jeu',
-      settingsSubtitle: 'Personnalisez pseudo, langue, pays et effets.',
-      nicknameLabel: 'Pseudo du pilote',
-      languageLabel: 'Langue',
-      countryLabel: 'Pays d’origine',
-      soundEffectsLabel: 'Effets sonores',
-      screenShakeLabel: 'Tremblement d’écran',
-      enabledLabel: 'Activé',
-      disabledLabel: 'Désactivé',
-      closeSettingsBtn: 'Terminé',
-      leaderboardTitle: 'Classement en Ligne',
-      leaderboardBtn: 'Classement en Ligne',
-      nationalTab: (countryLabel) => `National (${countryLabel})`,
-      internationalTab: 'International',
-      modeRecordBtn: 'Mode Record',
-      modeChallengeBtn: 'Mode Défis',
-      playBtn: 'Jouer',
-      startChallengeBtn: (lvl) => `Lancer Niveau ${lvl}`,
-      pauseTitle: 'Jeu en Pause',
-      resumeBtn: 'Reprendre',
-      restartBtn: 'Recommencer',
-      menuBtn: 'Menu Principal'
+      shopBtn: 'Boutique',
+      shopTitle: 'Boutique Spatiale',
+      coinsLabel: 'Pièces',
+      buyBtn: 'Acheter',
+      equipBtn: 'Équiper',
+      equippedBtn: 'Équipé'
     }),
     de: makeLocalizedLocale({
       code: 'de',
       nativeName: '🇩🇪 Deutsch',
-      difficultyLabel: 'Schwierigkeit',
-      settingsBtn: 'Einstellungen',
-      settingsTitle: 'Spieleinstellungen',
-      settingsSubtitle: 'Spielername, Sprache, Land und Effekte anpassen.',
-      nicknameLabel: 'Pilotenname',
-      languageLabel: 'Sprache',
-      countryLabel: 'Herkunftsland',
-      soundEffectsLabel: 'Soundeffekte',
-      screenShakeLabel: 'Bildschirmwackeln',
-      enabledLabel: 'Aktiviert',
-      disabledLabel: 'Deaktiviert',
-      closeSettingsBtn: 'Fertig',
-      leaderboardTitle: 'Online-Bestenliste',
-      leaderboardBtn: 'Online-Bestenliste',
-      nationalTab: (countryLabel) => `National (${countryLabel})`,
-      internationalTab: 'International',
-      modeRecordBtn: 'Rekordmodus',
-      modeChallengeBtn: 'Herausforderungen',
-      playBtn: 'Spielen',
-      startChallengeBtn: (lvl) => `Level ${lvl} starten`,
-      pauseTitle: 'Spiel Pausiert',
-      resumeBtn: 'Fortsetzen',
-      restartBtn: 'Neustart',
-      menuBtn: 'Hauptmenü'
+      shopBtn: 'Shop',
+      shopTitle: 'Weltraum-Shop',
+      coinsLabel: 'Münzen',
+      buyBtn: 'Kaufen',
+      equipBtn: 'Ausrüsten',
+      equippedBtn: 'Ausgerüstet'
     }),
     it: makeLocalizedLocale({
       code: 'it',
       nativeName: '🇮🇹 Italiano',
-      difficultyLabel: 'Difficoltà',
-      settingsBtn: 'Impostazioni',
-      settingsTitle: 'Impostazioni di Gioco',
-      settingsSubtitle: 'Personalizza nickname, lingua, paese ed effetti.',
-      nicknameLabel: 'Nickname pilota',
-      languageLabel: 'Lingua',
-      countryLabel: 'Paese di origine',
-      soundEffectsLabel: 'Effetti sonori',
-      screenShakeLabel: 'Vibrazione schermo',
-      enabledLabel: 'Attivo',
-      disabledLabel: 'Disattivo',
-      closeSettingsBtn: 'Fatto',
-      leaderboardTitle: 'Classifica Online',
-      leaderboardBtn: 'Classifica Online',
-      nationalTab: (countryLabel) => `Nazionale (${countryLabel})`,
-      internationalTab: 'Internazionale',
-      modeRecordBtn: 'Modalità Record',
-      modeChallengeBtn: 'Modalità Sfide',
-      playBtn: 'Gioca',
-      startChallengeBtn: (lvl) => `Inizia Livello ${lvl}`,
-      pauseTitle: 'Gioco in Pausa',
-      resumeBtn: 'Riprendi',
-      restartBtn: 'Ricomincia',
-      menuBtn: 'Menu Principale'
+      shopBtn: 'Negozio',
+      shopTitle: 'Negozio Spaziale',
+      coinsLabel: 'Monete',
+      buyBtn: 'Compra',
+      equipBtn: 'Equipaggia',
+      equippedBtn: 'Equipaggiato'
     }),
     ja: makeLocalizedLocale({
       code: 'ja',
       nativeName: '🇯🇵 日本語',
-      difficultyLabel: '難易度',
-      settingsBtn: '設定',
-      settingsTitle: 'ゲーム設定',
-      settingsSubtitle: 'ニックネーム・言語・出身国・エフェクトを設定します。',
-      nicknameLabel: 'パイロット名',
-      languageLabel: '言語',
-      countryLabel: '出身国',
-      soundEffectsLabel: '効果音',
-      screenShakeLabel: '画面の揺れ',
-      enabledLabel: 'オン',
-      disabledLabel: 'オフ',
-      closeSettingsBtn: '完了',
-      leaderboardTitle: 'オンラインランキング',
-      leaderboardBtn: 'オンラインランキング',
-      nationalTab: (countryLabel) => `国内 (${countryLabel})`,
-      internationalTab: 'インターナショナル',
-      modeRecordBtn: 'レコードモード',
-      modeChallengeBtn: 'チャレンジ',
-      playBtn: 'プレイ',
-      startChallengeBtn: (lvl) => `レベル ${lvl} 開始`,
-      pauseTitle: '一時停止',
-      resumeBtn: '再開',
-      restartBtn: 'やり直す',
-      menuBtn: 'メインメニュー'
+      shopBtn: 'ショップ',
+      shopTitle: 'スペースショップ',
+      coinsLabel: 'コイン',
+      buyBtn: '購入',
+      equipBtn: '装備',
+      equippedBtn: '装備中'
     }),
     ko: makeLocalizedLocale({
       code: 'ko',
       nativeName: '🇰🇷 한국어',
-      difficultyLabel: '난이도',
-      settingsBtn: '설정',
-      settingsTitle: '게임 설정',
-      settingsSubtitle: '닉네임, 언어, 국가 및 게임 효과를 설정하세요.',
-      nicknameLabel: '파일럿 닉네임',
-      languageLabel: '언어',
-      countryLabel: '국가 선택',
-      soundEffectsLabel: '효과음',
-      screenShakeLabel: '화면 흔들림',
-      enabledLabel: '켜짐',
-      disabledLabel: '꺼짐',
-      closeSettingsBtn: '완료',
-      leaderboardTitle: '온라인 랭킹',
-      leaderboardBtn: '온라인 랭킹',
-      nationalTab: (countryLabel) => `국내 (${countryLabel})`,
-      internationalTab: '글로벌',
-      modeRecordBtn: '기록 모드',
-      modeChallengeBtn: '도전 모드',
-      playBtn: '플레이',
-      startChallengeBtn: (lvl) => `레벨 ${lvl} 시작`,
-      pauseTitle: '일시 정지',
-      resumeBtn: '계속하기',
-      restartBtn: '다시 시작',
-      menuBtn: '메인 메뉴'
+      shopBtn: '상점',
+      shopTitle: '우주 상점',
+      coinsLabel: '코인',
+      buyBtn: '구매',
+      equipBtn: '장착',
+      equippedBtn: '장착됨'
     }),
     ru: makeLocalizedLocale({
       code: 'ru',
       nativeName: '🇷🇺 Русский',
-      difficultyLabel: 'Сложность',
-      settingsBtn: 'Настройки',
-      settingsTitle: 'Настройки игры',
-      settingsSubtitle: 'Выберите никнейм, язык, страну и эффекты.',
-      nicknameLabel: 'Никнейм пилота',
-      languageLabel: 'Язык',
-      countryLabel: 'Страна',
-      soundEffectsLabel: 'Звуковые эффекты',
-      screenShakeLabel: 'Тряска экрана',
-      enabledLabel: 'Вкл.',
-      disabledLabel: 'Выкл.',
-      closeSettingsBtn: 'Готово',
-      leaderboardTitle: 'Онлайн-рейтинг',
-      leaderboardBtn: 'Онлайн-рейтинг',
-      nationalTab: (countryLabel) => `Национальный (${countryLabel})`,
-      internationalTab: 'Международный',
-      modeRecordBtn: 'Режим рекорда',
-      modeChallengeBtn: 'Испытания',
-      playBtn: 'Играть',
-      startChallengeBtn: (lvl) => `Начать уровень ${lvl}`,
-      pauseTitle: 'Пауза',
-      resumeBtn: 'Продолжить',
-      restartBtn: 'Заново',
-      menuBtn: 'Главное меню'
+      shopBtn: 'Магазин',
+      shopTitle: 'Космический магазин',
+      coinsLabel: 'Монеты',
+      buyBtn: 'Купить',
+      equipBtn: 'Надеть',
+      equippedBtn: 'Надето'
     }),
     zh: makeLocalizedLocale({
       code: 'zh',
       nativeName: '🇨🇳 中文',
-      difficultyLabel: '难度选择',
-      settingsBtn: '游戏设置',
-      settingsTitle: '游戏设置',
-      settingsSubtitle: '自定义昵称、语言、国家与画面音效。',
-      nicknameLabel: '玩家昵称',
-      languageLabel: '语言',
-      countryLabel: '所在国家/地区',
-      soundEffectsLabel: '音效',
-      screenShakeLabel: '撞击震动效果',
-      enabledLabel: '开启',
-      disabledLabel: '关闭',
-      closeSettingsBtn: '完成',
-      leaderboardTitle: '在线排行榜',
-      leaderboardBtn: '在线排行榜',
-      nationalTab: (countryLabel) => `本国榜 (${countryLabel})`,
-      internationalTab: '国际榜',
-      modeRecordBtn: '纪录模式',
-      modeChallengeBtn: '无尽挑战',
-      playBtn: '开始游戏',
-      startChallengeBtn: (lvl) => `开始第 ${lvl} 关`,
-      pauseTitle: '游戏暂停',
-      resumeBtn: '继续游戏',
-      restartBtn: '重新开始',
-      menuBtn: '返回主菜单'
+      shopBtn: '商店',
+      shopTitle: '星际商店',
+      coinsLabel: '金币',
+      buyBtn: '购买',
+      equipBtn: '装备',
+      equippedBtn: '已装备'
     }),
     ar: makeLocalizedLocale({ code: 'ar', nativeName: '🇸🇦 العربية' }),
     hi: makeLocalizedLocale({ code: 'hi', nativeName: '🇮🇳 हिन्दी' }),
@@ -928,6 +888,13 @@
     { kind: 'crystals', isSwarm: true }
   ];
 
+  const UPGRADE_CATALOG = [
+    { id: 'capacitor', type: 'level', maxLevel: 5, baseCost: 45, stepCost: 35 },
+    { id: 'dynamo', type: 'level', maxLevel: 5, baseCost: 50, stepCost: 40 },
+    { id: 'magnet', type: 'level', maxLevel: 5, baseCost: 60, stepCost: 45 },
+    { id: 'goldCore', type: 'skin', cost: 180 }
+  ];
+
   function getLang() {
     return LANGUAGES[languageKey] || LANGUAGES.pt;
   }
@@ -1042,6 +1009,17 @@
   let unlockedChallengeLevel = 1;
   let currentChallengeLevel = 1;
 
+  // Moedas e melhorias da loja
+  let coinsBalance = 0;
+  let coinsEarnedInRun = 0;
+  let upgradesState = {
+    capacitor: 0,
+    dynamo: 0,
+    magnet: 0,
+    goldCoreUnlocked: false,
+    goldCoreEquipped: false
+  };
+
   let viewWidth = window.innerWidth;
   let viewHeight = window.innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1055,13 +1033,12 @@
   let screenShake = 0;
   let hitFlash = 0;
 
-  // Configuração exigente para carregar o Pulso Protetor
   const PULSE_DURATION = 2.6;
-  const PULSE_INITIAL_CHARGE = 8;
+  const PULSE_BASE_INITIAL_CHARGE = 8;
   const PULSE_PASSIVE_CHARGE_PER_SEC = 1.4;
-  const PULSE_CRYSTAL_CHARGE = 7.5;
+  const PULSE_BASE_CRYSTAL_CHARGE = 7.5;
 
-  let pulseCharge = PULSE_INITIAL_CHARGE;
+  let pulseCharge = PULSE_BASE_INITIAL_CHARGE;
   let pulseActiveTimer = 0;
   let pulseWaveRadius = 0;
   let pulseWaveAlpha = 0;
@@ -1101,15 +1078,19 @@
 
   let obstacleSpawnTimer = 0;
   let crystalSpawnTimer = 0;
+  let coinSpawnTimer = 0;
   const bgStars = [];
 
-  // Controles de dificuldade, botão ⚙️ no canto superior direito, modal de configurações e ranking online
+  // Controles superiores: ⚙️, 🏪, 🏆, moedas e dificuldade
   let difficultyTitleEl = null;
   let difficultyHintEl = null;
   const difficultyButtons = {};
 
   let topRightGearBtn = null;
-  let menuLeaderboardBtn = null;
+  let topShopBtn = null;
+  let topLeaderboardBtn = null;
+  let coinsHudBadgeEl = null;
+
   let settingsModalEl = null;
   let settingsTitleEl = null;
   let settingsSubtitleEl = null;
@@ -1131,15 +1112,22 @@
   let leaderboardInternationalTabEl = null;
   let leaderboardListEl = null;
   let leaderboardCloseBtn = null;
-  let activeLeaderboardScope = 'international'; // 'national' | 'international'
+  let activeLeaderboardScope = 'international';
+
+  let shopModalEl = null;
+  let shopTitleEl = null;
+  let shopSubtitleEl = null;
+  let shopCoinsBannerEl = null;
+  let shopItemsContainerEl = null;
+  let shopCloseBtn = null;
 
   // =========================================================================
-  // 4B. SERVIÇO DE RANKING ONLINE (SOMENTE QUEM JOGOU + APENAS RECORDE)
+  // 4B. SERVIÇO DE RANKING ONLINE (SOMENTE QUEM JOGOU + RECORDE SALVO)
   // =========================================================================
   class OnlineLeaderboardService {
     constructor(apiUrl) {
       this.apiUrl = (apiUrl || '').trim();
-      this.storageKey = 'neon_pulse_online_leaderboard_v2';
+      this.storageKey = 'neon_pulse_online_leaderboard_v3';
       this.entries = this.loadLocalEntries();
     }
 
@@ -1158,7 +1146,7 @@
 
     saveLocalEntries() {
       try {
-        localStorage.setItem(this.storageKey, JSON.stringify(this.entries.slice(0, 200)));
+        localStorage.setItem(this.storageKey, JSON.stringify(this.entries.slice(0, 300)));
       } catch (_) {}
     }
 
@@ -1211,7 +1199,7 @@
       }
     }
 
-    async submitPlayerRecord({ name, country, score: rawScore }) {
+    async savePlayerRecord({ name, country, score: rawScore }) {
       const cleanScore = Math.max(0, Math.floor(Number(rawScore) || 0));
       if (cleanScore <= 0) return false;
 
@@ -1223,23 +1211,15 @@
         (item) => item.played === true && `${item.country}::${item.name.toLowerCase()}` === key
       );
 
-      const nextRecord = existing
-        ? {
-            ...existing,
-            name: cleanName,
-            country: cleanCountry,
-            score: Math.max(existing.score, cleanScore),
-            played: true
-          }
-        : {
-            id: key,
-            name: cleanName,
-            country: cleanCountry,
-            score: cleanScore,
-            played: true
-          };
+      const savedRecord = {
+        id: key,
+        name: cleanName,
+        country: cleanCountry,
+        score: existing ? Math.max(existing.score, cleanScore) : cleanScore,
+        played: true
+      };
 
-      this.entries = this.normalizeEntries([...this.entries, nextRecord]);
+      this.entries = this.normalizeEntries([...this.entries, savedRecord]);
       this.saveLocalEntries();
 
       if (this.apiUrl) {
@@ -1249,17 +1229,11 @@
           await fetch(this.apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: nextRecord.name,
-              country: nextRecord.country,
-              score: nextRecord.score,
-              played: true
-            }),
+            body: JSON.stringify(savedRecord),
             signal: controller.signal
           });
-        } catch (_) {
-          // Mantém registro local mesmo sem conexão com o servidor remoto
-        } finally {
+        } catch (_) {}
+        finally {
           clearTimeout(timeout);
         }
       }
@@ -1288,6 +1262,16 @@
   }
 
   const onlineLeaderboard = new OnlineLeaderboardService(LEADERBOARD_API_URL);
+
+  function persistCurrentRecordToRanking() {
+    if (bestScore <= 0) return;
+    onlineLeaderboard.savePlayerRecord({
+      name: pilotNickname || `Pilot_${countryCode}`,
+      country: countryCode,
+      score: bestScore
+    });
+    renderLeaderboardList();
+  }
 
   function createMeteorShape() {
     const vertices = [];
@@ -1337,6 +1321,16 @@
     _pooledActive: false
   }), 18);
 
+  const coinPool = new ObjectPool(() => ({
+    x: 0,
+    y: 0,
+    vy: 0,
+    radius: 11,
+    value: 5,
+    phase: 0,
+    _pooledActive: false
+  }), 20);
+
   const particlePool = new ObjectPool(() => ({
     x: 0,
     y: 0,
@@ -1350,7 +1344,7 @@
   }), 90);
 
   // =========================================================================
-  // 5. PERSISTÊNCIA, CONFIGURAÇÕES (IDIOMA/PAÍS), DIFICULDADE E UI
+  // 5. PERSISTÊNCIA, MOEDAS, LOJA, CONFIGURAÇÕES E RANKING
   // =========================================================================
   function getDifficulty() {
     return DIFFICULTY_PRESETS[difficultyKey] || DIFFICULTY_PRESETS.normal;
@@ -1369,6 +1363,51 @@
     return 0;
   }
 
+  function getInitialPulseCharge() {
+    return Math.min(80, PULSE_BASE_INITIAL_CHARGE + upgradesState.capacitor * 15);
+  }
+
+  function getCrystalPulseGain() {
+    return PULSE_BASE_CRYSTAL_CHARGE * (1 + upgradesState.dynamo * 0.2);
+  }
+
+  function getMagnetRadius() {
+    if (upgradesState.magnet <= 0) return 0;
+    return 75 + upgradesState.magnet * 42;
+  }
+
+  function saveCoins() {
+    try {
+      localStorage.setItem('neon_pulse_coins_v1', String(Math.max(0, Math.floor(coinsBalance))));
+    } catch (_) {}
+  }
+
+  function saveUpgrades() {
+    try {
+      localStorage.setItem('neon_pulse_upgrades_v1', JSON.stringify(upgradesState));
+    } catch (_) {}
+  }
+
+  function updateCoinsHud() {
+    const lang = getLang();
+    if (coinsHudBadgeEl) {
+      coinsHudBadgeEl.textContent = `🪙 ${Math.floor(coinsBalance)}`;
+      coinsHudBadgeEl.title = lang.coinsLabel;
+    }
+    if (shopCoinsBannerEl) {
+      shopCoinsBannerEl.textContent = `🪙 ${lang.coinsLabel}: ${Math.floor(coinsBalance)}`;
+    }
+  }
+
+  function addCoins(amount) {
+    const gain = Math.max(0, Math.floor(Number(amount) || 0));
+    if (gain <= 0) return;
+    coinsBalance += gain;
+    coinsEarnedInRun += gain;
+    saveCoins();
+    updateCoinsHud();
+  }
+
   function loadProgress() {
     try {
       const val = parseInt(localStorage.getItem('neon_pulse_best_v1') || '0', 10);
@@ -1376,6 +1415,27 @@
     } catch (_) {
       bestScore = 0;
     }
+
+    try {
+      const coinsVal = parseInt(localStorage.getItem('neon_pulse_coins_v1') || '0', 10);
+      coinsBalance = Number.isFinite(coinsVal) && coinsVal > 0 ? coinsVal : 0;
+    } catch (_) {
+      coinsBalance = 0;
+    }
+
+    try {
+      const rawUpgrades = localStorage.getItem('neon_pulse_upgrades_v1');
+      if (rawUpgrades) {
+        const parsed = JSON.parse(rawUpgrades);
+        upgradesState = {
+          capacitor: Math.max(0, Math.min(5, parseInt(parsed.capacitor, 10) || 0)),
+          dynamo: Math.max(0, Math.min(5, parseInt(parsed.dynamo, 10) || 0)),
+          magnet: Math.max(0, Math.min(5, parseInt(parsed.magnet, 10) || 0)),
+          goldCoreUnlocked: Boolean(parsed.goldCoreUnlocked),
+          goldCoreEquipped: Boolean(parsed.goldCoreUnlocked && parsed.goldCoreEquipped)
+        };
+      }
+    } catch (_) {}
 
     try {
       const savedLvl = parseInt(localStorage.getItem('neon_pulse_unlocked_level_v1') || '1', 10);
@@ -1425,22 +1485,19 @@
       }
     } catch (_) {}
 
-    if (bestScore > 0) {
-      onlineLeaderboard.submitPlayerRecord({
-        name: pilotNickname,
-        country: countryCode,
-        score: bestScore
-      });
-    }
-
     currentChallengeLevel = unlockedChallengeLevel;
     bestEl.textContent = String(bestScore);
+    updateCoinsHud();
+    persistCurrentRecordToRanking();
   }
 
   function saveBestScore(value) {
+    const clean = Math.max(0, Math.floor(Number(value) || 0));
+    bestScore = Math.max(bestScore, clean);
     try {
-      localStorage.setItem('neon_pulse_best_v1', String(value));
+      localStorage.setItem('neon_pulse_best_v1', String(bestScore));
     } catch (_) {}
+    persistCurrentRecordToRanking();
   }
 
   function saveUnlockedLevel(levelNum) {
@@ -1514,6 +1571,232 @@
     inputEl.style.boxSizing = 'border-box';
   }
 
+  function getUpgradeCost(item) {
+    if (item.type === 'skin') return item.cost;
+    const currentLvl = upgradesState[item.id] || 0;
+    return item.baseCost + currentLvl * item.stepCost;
+  }
+
+  function handleShopAction(item) {
+    sound.ensureContext();
+    if (item.type === 'skin') {
+      if (!upgradesState.goldCoreUnlocked) {
+        if (coinsBalance < item.cost) return;
+        coinsBalance -= item.cost;
+        upgradesState.goldCoreUnlocked = true;
+        upgradesState.goldCoreEquipped = true;
+        saveCoins();
+        saveUpgrades();
+        sound.playCoin();
+      } else {
+        upgradesState.goldCoreEquipped = !upgradesState.goldCoreEquipped;
+        saveUpgrades();
+        sound.playClick();
+      }
+    } else {
+      const currentLvl = upgradesState[item.id] || 0;
+      if (currentLvl >= item.maxLevel) return;
+      const cost = getUpgradeCost(item);
+      if (coinsBalance < cost) return;
+      coinsBalance -= cost;
+      upgradesState[item.id] = currentLvl + 1;
+      saveCoins();
+      saveUpgrades();
+      sound.playCoin();
+    }
+
+    updateCoinsHud();
+    renderShopItems();
+  }
+
+  function renderShopItems() {
+    if (!shopItemsContainerEl) return;
+    const lang = getLang();
+    updateCoinsHud();
+    shopItemsContainerEl.innerHTML = '';
+
+    UPGRADE_CATALOG.forEach((item) => {
+      const info = lang.shopItems[item.id] || { name: item.id, desc: '' };
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.alignItems = 'center';
+      row.style.justifyContent = 'space-between';
+      row.style.gap = '10px';
+      row.style.padding = '10px 12px';
+      row.style.borderRadius = '12px';
+      row.style.background = 'rgba(8, 14, 28, 0.78)';
+      row.style.border = '1px solid rgba(156, 250, 255, 0.14)';
+
+      const textCol = document.createElement('div');
+      textCol.style.minWidth = '0';
+
+      const title = document.createElement('div');
+      title.style.fontSize = '13.5px';
+      title.style.fontWeight = '700';
+      title.style.color = '#ffffff';
+      if (item.type === 'level') {
+        const lvl = upgradesState[item.id] || 0;
+        title.textContent = `${info.name} (${lvl}/${item.maxLevel})`;
+      } else {
+        title.textContent = info.name;
+      }
+
+      const desc = document.createElement('div');
+      desc.style.fontSize = '11.5px';
+      desc.style.color = '#9fb4d8';
+      desc.style.marginTop = '2px';
+      desc.textContent = info.desc;
+
+      textCol.appendChild(title);
+      textCol.appendChild(desc);
+
+      const actionBtn = document.createElement('button');
+      actionBtn.type = 'button';
+      actionBtn.style.padding = '8px 12px';
+      actionBtn.style.borderRadius = '10px';
+      actionBtn.style.border = '1px solid rgba(255, 190, 46, 0.45)';
+      actionBtn.style.fontSize = '12px';
+      actionBtn.style.fontWeight = '800';
+      actionBtn.style.cursor = 'pointer';
+      actionBtn.style.flexShrink = '0';
+      actionBtn.style.minWidth = '96px';
+
+      if (item.type === 'skin' && upgradesState.goldCoreUnlocked) {
+        const equipped = upgradesState.goldCoreEquipped;
+        actionBtn.textContent = equipped ? lang.equippedBtn : lang.equipBtn;
+        actionBtn.style.background = equipped
+          ? 'rgba(56, 255, 156, 0.2)'
+          : 'rgba(44, 245, 255, 0.18)';
+        actionBtn.style.borderColor = equipped ? '#38ff9c' : '#2cf5ff';
+        actionBtn.style.color = equipped ? '#b8ffda' : '#9cfaff';
+      } else if (item.type === 'level' && (upgradesState[item.id] || 0) >= item.maxLevel) {
+        actionBtn.textContent = lang.maxLevelBtn;
+        actionBtn.disabled = true;
+        actionBtn.style.opacity = '0.6';
+        actionBtn.style.cursor = 'default';
+        actionBtn.style.background = 'rgba(255, 255, 255, 0.08)';
+        actionBtn.style.color = '#dce8ff';
+      } else {
+        const cost = getUpgradeCost(item);
+        const canAfford = coinsBalance >= cost;
+        actionBtn.textContent = `🪙 ${cost} • ${lang.buyBtn}`;
+        actionBtn.disabled = !canAfford;
+        actionBtn.style.opacity = canAfford ? '1' : '0.48';
+        actionBtn.style.cursor = canAfford ? 'pointer' : 'not-allowed';
+        actionBtn.style.background = canAfford
+          ? 'linear-gradient(135deg, rgba(255, 190, 46, 0.3), rgba(255, 122, 51, 0.22))'
+          : 'rgba(15, 23, 42, 0.75)';
+        actionBtn.style.color = canAfford ? '#ffe699' : '#9fb4d8';
+      }
+
+      actionBtn.addEventListener('click', () => handleShopAction(item));
+
+      row.appendChild(textCol);
+      row.appendChild(actionBtn);
+      shopItemsContainerEl.appendChild(row);
+    });
+  }
+
+  function openShopModal() {
+    sound.ensureContext();
+    sound.playClick();
+    if (!shopModalEl) buildShopModal();
+    syncLocalizationAndSettingsUI();
+    renderShopItems();
+    shopModalEl.style.display = 'flex';
+    shopModalEl.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeShopModal() {
+    sound.playClick();
+    if (shopModalEl) {
+      shopModalEl.style.display = 'none';
+      shopModalEl.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function buildShopModal() {
+    if (document.getElementById('game-shop-modal')) return;
+
+    const modal = document.createElement('div');
+    modal.id = 'game-shop-modal';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.style.position = 'fixed';
+    modal.style.inset = '0';
+    modal.style.zIndex = '9998';
+    modal.style.display = 'none';
+    modal.style.alignItems = 'center';
+    modal.style.justifyContent = 'center';
+    modal.style.padding = '18px';
+    modal.style.background = 'rgba(4, 7, 16, 0.84)';
+    modal.style.backdropFilter = 'blur(10px)';
+
+    const card = document.createElement('div');
+    card.style.width = '100%';
+    card.style.maxWidth = '430px';
+    card.style.background = 'linear-gradient(180deg, rgba(16, 26, 52, 0.98), rgba(10, 16, 34, 0.98))';
+    card.style.border = '1px solid rgba(255, 190, 46, 0.36)';
+    card.style.borderRadius = '20px';
+    card.style.padding = '20px';
+    card.style.boxShadow = '0 20px 55px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 190, 46, 0.14)';
+    card.style.color = '#eef6ff';
+    card.style.textAlign = 'left';
+
+    shopTitleEl = document.createElement('h2');
+    shopTitleEl.style.margin = '0 0 4px';
+    shopTitleEl.style.fontSize = '19px';
+    shopTitleEl.style.fontWeight = '800';
+    shopTitleEl.style.color = '#ffffff';
+
+    shopSubtitleEl = document.createElement('p');
+    shopSubtitleEl.style.margin = '0 0 12px';
+    shopSubtitleEl.style.fontSize = '12.5px';
+    shopSubtitleEl.style.color = '#9fb4d8';
+
+    shopCoinsBannerEl = document.createElement('div');
+    shopCoinsBannerEl.style.padding = '9px 12px';
+    shopCoinsBannerEl.style.borderRadius = '11px';
+    shopCoinsBannerEl.style.background = 'rgba(255, 190, 46, 0.14)';
+    shopCoinsBannerEl.style.border = '1px solid rgba(255, 190, 46, 0.35)';
+    shopCoinsBannerEl.style.color = '#ffd666';
+    shopCoinsBannerEl.style.fontSize = '13px';
+    shopCoinsBannerEl.style.fontWeight = '800';
+    shopCoinsBannerEl.style.marginBottom = '12px';
+
+    shopItemsContainerEl = document.createElement('div');
+    shopItemsContainerEl.style.display = 'grid';
+    shopItemsContainerEl.style.gap = '8px';
+    shopItemsContainerEl.style.maxHeight = '310px';
+    shopItemsContainerEl.style.overflowY = 'auto';
+    shopItemsContainerEl.style.marginBottom = '14px';
+
+    shopCloseBtn = document.createElement('button');
+    shopCloseBtn.type = 'button';
+    shopCloseBtn.style.width = '100%';
+    shopCloseBtn.style.padding = '11px 16px';
+    shopCloseBtn.style.borderRadius = '12px';
+    shopCloseBtn.style.border = 'none';
+    shopCloseBtn.style.background = 'linear-gradient(135deg, #2cf5ff, #38ff9c)';
+    shopCloseBtn.style.color = '#061021';
+    shopCloseBtn.style.fontSize = '13.5px';
+    shopCloseBtn.style.fontWeight = '800';
+    shopCloseBtn.style.cursor = 'pointer';
+    shopCloseBtn.addEventListener('click', closeShopModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeShopModal();
+    });
+
+    card.appendChild(shopTitleEl);
+    card.appendChild(shopSubtitleEl);
+    card.appendChild(shopCoinsBannerEl);
+    card.appendChild(shopItemsContainerEl);
+    card.appendChild(shopCloseBtn);
+    modal.appendChild(card);
+    document.body.appendChild(modal);
+    shopModalEl = modal;
+  }
+
   function openSettingsModal() {
     sound.ensureContext();
     sound.playClick();
@@ -1529,13 +1812,7 @@
       const val = settingsNicknameInputEl.value.trim().slice(0, 18);
       pilotNickname = val || `Pilot_${countryCode}`;
       saveNickname(pilotNickname);
-      if (bestScore > 0) {
-        onlineLeaderboard.submitPlayerRecord({
-          name: pilotNickname,
-          country: countryCode,
-          score: bestScore
-        });
-      }
+      persistCurrentRecordToRanking();
     }
     if (settingsModalEl) {
       settingsModalEl.style.display = 'none';
@@ -1752,31 +2029,31 @@
     leaderboardModalEl = modal;
   }
 
-  function buildTopRightSettingsButton() {
-    if (document.getElementById('top-right-settings-btn')) return;
+  function createTopIconButton(id, emoji, rightOffsetPx, borderRgba, glowRgba, onClick) {
+    if (document.getElementById(id)) return document.getElementById(id);
 
     const btn = document.createElement('button');
-    btn.id = 'top-right-settings-btn';
+    btn.id = id;
     btn.type = 'button';
-    btn.textContent = '⚙️';
+    btn.textContent = emoji;
     btn.style.position = 'fixed';
     btn.style.top = 'calc(14px + env(safe-area-inset-top, 0px))';
-    btn.style.right = 'calc(14px + env(safe-area-inset-right, 0px))';
+    btn.style.right = `calc(${rightOffsetPx}px + env(safe-area-inset-right, 0px))`;
     btn.style.zIndex = '9995';
-    btn.style.width = '44px';
-    btn.style.height = '44px';
-    btn.style.borderRadius = '14px';
-    btn.style.border = '1px solid rgba(44, 245, 255, 0.36)';
-    btn.style.background = 'rgba(11, 19, 38, 0.84)';
+    btn.style.width = '40px';
+    btn.style.height = '40px';
+    btn.style.borderRadius = '13px';
+    btn.style.border = `1px solid ${borderRgba}`;
+    btn.style.background = 'rgba(11, 19, 38, 0.86)';
     btn.style.backdropFilter = 'blur(8px)';
     btn.style.color = '#eef6ff';
-    btn.style.fontSize = '21px';
+    btn.style.fontSize = '18px';
     btn.style.lineHeight = '1';
     btn.style.display = 'flex';
     btn.style.alignItems = 'center';
     btn.style.justifyContent = 'center';
     btn.style.cursor = 'pointer';
-    btn.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(44, 245, 255, 0.14)';
+    btn.style.boxShadow = `0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px ${glowRgba}`;
     btn.style.transition = 'transform 0.14s ease, border-color 0.14s ease, background 0.14s ease';
 
     btn.addEventListener('pointerdown', (e) => {
@@ -1794,11 +2071,70 @@
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      openSettingsModal();
+      onClick();
     });
 
     document.body.appendChild(btn);
-    topRightGearBtn = btn;
+    return btn;
+  }
+
+  function buildTopRightSettingsButton() {
+    if (!document.getElementById('coins-hud-badge')) {
+      const coinBadge = document.createElement('div');
+      coinBadge.id = 'coins-hud-badge';
+      coinBadge.style.position = 'fixed';
+      coinBadge.style.top = 'calc(14px + env(safe-area-inset-top, 0px))';
+      coinBadge.style.right = 'calc(152px + env(safe-area-inset-right, 0px))';
+      coinBadge.style.zIndex = '9995';
+      coinBadge.style.height = '40px';
+      coinBadge.style.padding = '0 11px';
+      coinBadge.style.borderRadius = '13px';
+      coinBadge.style.border = '1px solid rgba(255, 190, 46, 0.42)';
+      coinBadge.style.background = 'rgba(11, 19, 38, 0.86)';
+      coinBadge.style.backdropFilter = 'blur(8px)';
+      coinBadge.style.color = '#ffd666';
+      coinBadge.style.fontSize = '13px';
+      coinBadge.style.fontWeight = '800';
+      coinBadge.style.display = 'flex';
+      coinBadge.style.alignItems = 'center';
+      coinBadge.style.justifyContent = 'center';
+      coinBadge.style.cursor = 'pointer';
+      coinBadge.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(255, 190, 46, 0.14)';
+      coinBadge.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openShopModal();
+      });
+      document.body.appendChild(coinBadge);
+      coinsHudBadgeEl = coinBadge;
+      updateCoinsHud();
+    }
+
+    topShopBtn = createTopIconButton(
+      'top-shop-btn',
+      '🏪',
+      106,
+      'rgba(255, 190, 46, 0.42)',
+      'rgba(255, 190, 46, 0.14)',
+      openShopModal
+    );
+
+    topLeaderboardBtn = createTopIconButton(
+      'top-leaderboard-btn',
+      '🏆',
+      60,
+      'rgba(44, 245, 255, 0.36)',
+      'rgba(44, 245, 255, 0.14)',
+      () => openLeaderboardModal(activeLeaderboardScope)
+    );
+
+    topRightGearBtn = createTopIconButton(
+      'top-right-settings-btn',
+      '⚙️',
+      14,
+      'rgba(44, 245, 255, 0.36)',
+      'rgba(44, 245, 255, 0.14)',
+      openSettingsModal
+    );
   }
 
   function buildSettingsModal() {
@@ -1853,14 +2189,7 @@
       const val = e.target.value.trim().slice(0, 18);
       pilotNickname = val || `Pilot_${countryCode}`;
       saveNickname(pilotNickname);
-      if (bestScore > 0) {
-        onlineLeaderboard.submitPlayerRecord({
-          name: pilotNickname,
-          country: countryCode,
-          score: bestScore
-        });
-      }
-      renderLeaderboardList();
+      persistCurrentRecordToRanking();
     });
     nickGroup.appendChild(settingsNicknameLabelEl);
     nickGroup.appendChild(settingsNicknameInputEl);
@@ -2036,24 +2365,9 @@
     difficultyHintEl.style.marginTop = '6px';
     difficultyHintEl.style.minHeight = '16px';
 
-    menuLeaderboardBtn = document.createElement('button');
-    menuLeaderboardBtn.type = 'button';
-    menuLeaderboardBtn.style.width = '100%';
-    menuLeaderboardBtn.style.marginTop = '8px';
-    menuLeaderboardBtn.style.padding = '9px 12px';
-    menuLeaderboardBtn.style.borderRadius = '11px';
-    menuLeaderboardBtn.style.border = '1px solid rgba(44, 245, 255, 0.34)';
-    menuLeaderboardBtn.style.background = 'rgba(12, 22, 44, 0.85)';
-    menuLeaderboardBtn.style.color = '#9cfaff';
-    menuLeaderboardBtn.style.fontSize = '12.5px';
-    menuLeaderboardBtn.style.fontWeight = '700';
-    menuLeaderboardBtn.style.cursor = 'pointer';
-    menuLeaderboardBtn.addEventListener('click', () => openLeaderboardModal(activeLeaderboardScope));
-
     container.appendChild(difficultyTitleEl);
     container.appendChild(diffRow);
     container.appendChild(difficultyHintEl);
-    container.appendChild(menuLeaderboardBtn);
 
     if (modeDescriptionEl && modeDescriptionEl.nextSibling) {
       anchor.insertBefore(container, modeDescriptionEl.nextSibling);
@@ -2075,13 +2389,21 @@
     const lang = getLang();
     const diff = getDifficulty();
 
+    updateCoinsHud();
+
+    if (topShopBtn) {
+      topShopBtn.title = lang.shopBtn;
+      topShopBtn.setAttribute('aria-label', lang.shopBtn);
+    }
+
+    if (topLeaderboardBtn) {
+      topLeaderboardBtn.title = lang.leaderboardBtn;
+      topLeaderboardBtn.setAttribute('aria-label', lang.leaderboardBtn);
+    }
+
     if (topRightGearBtn) {
       topRightGearBtn.title = lang.settingsBtn;
       topRightGearBtn.setAttribute('aria-label', lang.settingsBtn);
-    }
-
-    if (menuLeaderboardBtn) {
-      menuLeaderboardBtn.textContent = `🏆 ${lang.leaderboardBtn}`;
     }
 
     if (modeRecordBtn) modeRecordBtn.textContent = lang.modeRecordBtn;
@@ -2111,6 +2433,13 @@
     if (difficultyHintEl) {
       const dText = lang.difficulties[diff.id] || lang.difficulties.normal;
       difficultyHintEl.textContent = `${dText.label} (${diff.scoreMult.toFixed(2).replace('.', ',')}x) — ${dText.summary}`;
+    }
+
+    if (shopModalEl) {
+      shopTitleEl.textContent = `🏪 ${lang.shopTitle}`;
+      shopSubtitleEl.textContent = lang.shopSubtitle;
+      shopCloseBtn.textContent = lang.closeSettingsBtn;
+      renderShopItems();
     }
 
     if (settingsModalEl) {
@@ -2172,13 +2501,7 @@
     sound.playClick();
     countryCode = code;
     saveCountry(code);
-    if (bestScore > 0) {
-      onlineLeaderboard.submitPlayerRecord({
-        name: pilotNickname,
-        country: countryCode,
-        score: bestScore
-      });
-    }
+    persistCurrentRecordToRanking();
     syncLocalizationAndSettingsUI();
   }
 
@@ -2293,6 +2616,7 @@
     const lang = getLang();
     const isChallenge = gameMode === 'challenge';
     challengeHudPillEl.classList.toggle('show', isChallenge);
+    updateCoinsHud();
 
     if (!isChallenge) {
       primaryStatLabelEl.textContent = lang.pointsStat;
@@ -2341,22 +2665,25 @@
   function resetRunState() {
     obstaclePool.releaseAll();
     crystalPool.releaseAll();
+    coinPool.releaseAll();
     particlePool.releaseAll();
     player.trail.length = 0;
 
     score = 0;
+    coinsEarnedInRun = 0;
     elapsedTime = 0;
     crystalCombo = 0;
     crystalsInRun = 0;
     pulseKillsInRun = 0;
     screenShake = 0;
     hitFlash = 0;
-    pulseCharge = PULSE_INITIAL_CHARGE;
+    pulseCharge = getInitialPulseCharge();
     pulseActiveTimer = 0;
     pulseWaveRadius = 0;
     pulseWaveAlpha = 0;
     obstacleSpawnTimer = 0.25;
     crystalSpawnTimer = 0.75;
+    coinSpawnTimer = 1.05;
 
     player.x = viewWidth * 0.5;
     player.y = viewHeight * 0.76;
@@ -2413,6 +2740,7 @@
     gameState = 'levelclear';
     clearKeys();
     sound.playLevelClear();
+    addCoins(15 + ch.tier * 5);
     spawnBurst(player.x, player.y, '#38ff9c', 26, 230);
 
     const nextLvlNumber = ch.level + 1;
@@ -2459,19 +2787,10 @@
     const finalPts = Math.floor(score);
     let isNewRecord = false;
     if (gameMode === 'record' && finalPts > bestScore) {
-      bestScore = finalPts;
-      saveBestScore(bestScore);
+      saveBestScore(finalPts);
       isNewRecord = true;
-    }
-
-    const playerRecordToSync = gameMode === 'record' ? bestScore : Math.max(bestScore, finalPts);
-    if (playerRecordToSync > 0) {
-      onlineLeaderboard.submitPlayerRecord({
-        name: pilotNickname || `Pilot_${countryCode}`,
-        country: countryCode,
-        score: playerRecordToSync
-      });
-      renderLeaderboardList();
+    } else if (bestScore > 0) {
+      persistCurrentRecordToRanking();
     }
 
     endBadgeEl.textContent = lang.shipDestroyedBadge;
@@ -2518,7 +2837,7 @@
   }
 
   // =========================================================================
-  // 8. PARTÍCULAS, OBSTÁCULOS, CRISTAIS E PULSO PROTETOR
+  // 8. PARTÍCULAS, OBSTÁCULOS, CRISTAIS, MOEDAS E PULSO PROTETOR
   // =========================================================================
   function spawnBurst(x, y, color, count, maxSpeed) {
     for (let i = 0; i < count; i++) {
@@ -2583,6 +2902,16 @@
     c.phase = Math.random() * Math.PI * 2;
   }
 
+  function spawnCoin() {
+    const m = coinPool.acquire();
+    m.radius = 11;
+    m.x = 26 + Math.random() * Math.max(40, viewWidth - 52);
+    m.y = -20;
+    m.vy = 150 + Math.random() * 65;
+    m.value = Math.random() < 0.2 ? 10 : 5;
+    m.phase = Math.random() * Math.PI * 2;
+  }
+
   function activateShieldPulse() {
     if (gameState !== 'playing' || pulseCharge < 100 || pulseActiveTimer > 0) return;
 
@@ -2602,6 +2931,7 @@
       if (Math.hypot(obs.x - player.x, obs.y - player.y) <= blastRadius + obs.radius) {
         spawnBurst(obs.x, obs.y, obs.color, 10, 180);
         score += 25 * diff.scoreMult;
+        addCoins(1);
         pulseKillsInRun += 1;
         obstaclePool.releaseAt(i);
       }
@@ -2638,8 +2968,21 @@
     }
   }
 
+  function applyMagnetPull(item, dt, magnetRadius) {
+    if (magnetRadius <= 0) return;
+    const dx = player.x - item.x;
+    const dy = player.y - item.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 1 && dist < magnetRadius) {
+      const pullSpeed = 290 * (1 - dist / magnetRadius) + 120;
+      item.x += (dx / dist) * pullSpeed * dt;
+      item.y += (dy / dist) * pullSpeed * dt;
+    }
+  }
+
   function updatePlaying(dt) {
     const diff = getDifficulty();
+    const magnetRadius = getMagnetRadius();
     elapsedTime += dt;
     score += dt * (15 + Math.min(elapsedTime * 0.5, 28)) * diff.scoreMult;
 
@@ -2712,11 +3055,39 @@
       crystalSpawnTimer = (ch && ch.kind === 'crystals' ? 0.85 : 1.15) + Math.random() * 0.8;
     }
 
+    coinSpawnTimer -= dt;
+    if (coinSpawnTimer <= 0) {
+      spawnCoin();
+      coinSpawnTimer = 1.25 + Math.random() * 1.1;
+    }
+
+    for (let i = coinPool.active.length - 1; i >= 0; i--) {
+      const m = coinPool.active[i];
+      m.y += m.vy * dt;
+      m.phase += 5 * dt;
+      m.x += Math.cos(m.phase) * 20 * dt;
+      applyMagnetPull(m, dt, magnetRadius);
+
+      if (m.y - m.radius > viewHeight + 30) {
+        coinPool.releaseAt(i);
+        continue;
+      }
+
+      if (Math.hypot(m.x - player.x, m.y - player.y) < m.radius + player.radius + 6) {
+        addCoins(m.value);
+        score += 15 * diff.scoreMult;
+        sound.playCoin();
+        spawnBurst(m.x, m.y, '#ffbe2e', 10, 140);
+        coinPool.releaseAt(i);
+      }
+    }
+
     for (let i = crystalPool.active.length - 1; i >= 0; i--) {
       const c = crystalPool.active[i];
       c.y += c.vy * dt;
       c.phase += 6 * dt;
       c.x += Math.sin(c.phase) * 28 * dt;
+      applyMagnetPull(c, dt, magnetRadius);
 
       if (c.y - c.radius > viewHeight + 30) {
         crystalCombo = 0;
@@ -2728,7 +3099,7 @@
         crystalCombo += 1;
         crystalsInRun += 1;
         score += (40 + Math.min(crystalCombo * 10, 60)) * diff.scoreMult;
-        pulseCharge = Math.min(100, pulseCharge + PULSE_CRYSTAL_CHARGE);
+        pulseCharge = Math.min(100, pulseCharge + getCrystalPulseGain());
         sound.playCrystal(crystalCombo);
         spawnBurst(c.x, c.y, '#38ff9c', 12, 160);
         crystalPool.releaseAt(i);
@@ -2759,6 +3130,7 @@
       if (dist < obs.radius + player.radius - diff.hitboxPadding) {
         if (shieldActive) {
           score += 30 * diff.scoreMult;
+          addCoins(1);
           pulseKillsInRun += 1;
           if (screenShakeEnabled) screenShake = Math.max(screenShake, 5);
           sound.playCrystal(2);
@@ -2786,6 +3158,12 @@
   // 10. RENDERIZAÇÃO NO CANVAS 2D
   // =========================================================================
   function drawShip(x, y, r, tilt, timeSec, hasShield) {
+    const useGoldCore = Boolean(upgradesState.goldCoreUnlocked && upgradesState.goldCoreEquipped);
+    const primaryStroke = useGoldCore ? '#ffbe2e' : '#2cf5ff';
+    const primaryFill = useGoldCore ? '#472c09' : '#13274c';
+    const hullFill = useGoldCore ? '#6e430c' : '#1b3b6f';
+    const hullStroke = useGoldCore ? '#ffe07d' : '#9cfaff';
+
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(tilt);
@@ -2793,7 +3171,7 @@
     const flameLen = r * (0.72 + Math.sin(timeSec * 36) * 0.22);
     const flameGrad = ctx.createLinearGradient(0, r * 0.65, 0, r * 0.65 + flameLen);
     flameGrad.addColorStop(0, '#ffffff');
-    flameGrad.addColorStop(0.35, '#2cf5ff');
+    flameGrad.addColorStop(0.35, primaryStroke);
     flameGrad.addColorStop(1, 'rgba(44, 245, 255, 0)');
     ctx.fillStyle = flameGrad;
     ctx.beginPath();
@@ -2814,10 +3192,10 @@
       ctx.stroke();
     }
 
-    ctx.shadowColor = '#2cf5ff';
+    ctx.shadowColor = primaryStroke;
     ctx.shadowBlur = 16;
-    ctx.fillStyle = '#13274c';
-    ctx.strokeStyle = '#2cf5ff';
+    ctx.fillStyle = primaryFill;
+    ctx.strokeStyle = primaryStroke;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(0, -r * 0.15);
@@ -2829,8 +3207,8 @@
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#1b3b6f';
-    ctx.strokeStyle = '#9cfaff';
+    ctx.fillStyle = hullFill;
+    ctx.strokeStyle = hullStroke;
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(0, -r * 1.18);
@@ -2842,7 +3220,7 @@
     ctx.stroke();
 
     ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = '#2cf5ff';
+    ctx.shadowColor = primaryStroke;
     ctx.shadowBlur = 10;
     ctx.beginPath();
     ctx.ellipse(0, -r * 0.18, r * 0.2, r * 0.36, 0, 0, Math.PI * 2);
@@ -2955,6 +3333,29 @@
       ctx.fill();
     }
 
+    for (let i = 0; i < coinPool.active.length; i++) {
+      const m = coinPool.active[i];
+      const scaleX = Math.max(0.28, Math.abs(Math.cos(m.phase)));
+      ctx.save();
+      ctx.translate(m.x, m.y);
+      ctx.scale(scaleX, 1);
+      ctx.shadowColor = '#ffbe2e';
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = '#ffbe2e';
+      ctx.strokeStyle = '#fff0a8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, m.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#7a4900';
+      ctx.beginPath();
+      ctx.arc(0, 0, m.radius * 0.36, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     for (let i = 0; i < crystalPool.active.length; i++) {
       const c = crystalPool.active[i];
       ctx.save();
@@ -3032,13 +3433,17 @@
       ctx.restore();
     }
 
+    const trailColor = (upgradesState.goldCoreUnlocked && upgradesState.goldCoreEquipped)
+      ? '255, 190, 46'
+      : '44, 245, 255';
+
     for (let i = player.trail.length - 1; i >= 0; i--) {
       const t = player.trail[i];
       const ratio = 1 - i / player.trail.length;
       ctx.save();
       ctx.translate(t.x, t.y);
       ctx.rotate(t.tilt || 0);
-      ctx.fillStyle = `rgba(44, 245, 255, ${ratio * 0.14})`;
+      ctx.fillStyle = `rgba(${trailColor}, ${ratio * 0.14})`;
       ctx.beginPath();
       ctx.moveTo(0, -player.radius * 0.9);
       ctx.lineTo(player.radius * 0.65, player.radius * 0.65);
@@ -3143,6 +3548,10 @@
         activateShieldPulse();
       }
     } else if (e.code === 'Escape' || e.code === 'KeyP') {
+      if (shopModalEl && shopModalEl.style.display === 'flex') {
+        closeShopModal();
+        return;
+      }
       if (settingsModalEl && settingsModalEl.style.display === 'flex') {
         closeSettingsModal();
         return;
@@ -3207,6 +3616,7 @@
   buildMenuControls();
   buildSettingsModal();
   buildLeaderboardModal();
+  buildShopModal();
   renderSoundButton();
   resizeCanvas();
   resetRunState();
